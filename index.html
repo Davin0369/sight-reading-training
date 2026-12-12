@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 #ans.only #name{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .rng{margin-top:12px;background:var(--paper);border-radius:12px;padding:12px 14px 14px}
 .rhead{font-size:16px;margin-bottom:8px}
-.strip{position:relative;aspect-ratio:840/240;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden}
+.strip{position:relative;aspect-ratio:940/240;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden}
 .strip img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
 .dim{position:absolute;top:0;bottom:0;background:rgba(255,250,240,.72);pointer-events:none}
 .sel{position:absolute;top:0;bottom:0;box-shadow:inset 0 0 0 2px var(--red);border-radius:6px;pointer-events:none}
@@ -98,6 +98,40 @@ body.tuner .wrap>:not(.tabs):not(#tuner){display:none}
 #vdb{font:700 13px/1 "Noto Sans TC",sans-serif;white-space:nowrap}
 .tsq{position:relative;aspect-ratio:1;background:var(--paper);border-radius:18px;box-shadow:0 20px 44px rgba(59,42,20,.18);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
 .tsq img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
+.tcard.grand .tsq{aspect-ratio:480/760}
+.gs{width:100%;display:flex;flex-direction:column}
+.gt,.gb{position:relative;width:100%;aspect-ratio:480/365;overflow:hidden}
+.gt{aspect-ratio:480/395}
+.gs img{position:absolute;left:0;width:100%;height:auto;aspect-ratio:1}
+.gt img{top:-5.06%}
+.gs{position:relative}
+.gs img.cmid{position:absolute;left:54.58%;width:20.42%;height:auto;aspect-ratio:98/70;top:46.12%}
+.gs img.cmid.sh{left:46.25%;width:28.75%;aspect-ratio:138/120;top:42.17%}
+.gb img{top:-24.66%}
+.oarr{position:absolute;left:64.6%;width:40px;height:22px;transform:translateX(-50%);z-index:2;display:block}
+.oarr svg{width:100%;height:100%;display:block;overflow:visible}
+.oarr polygon{fill:none;stroke:#111;stroke-width:2.6;stroke-linejoin:round}
+.oarr.down svg{transform:rotate(180deg)}
+.oarr.up{top:8.5%}
+.oarr.down{top:87%}
+.tcard.grand .oarr.up{top:1.5%}
+.tcard.grand .oarr.down{top:94.5%}
+.cmenu{position:absolute;right:10px;bottom:10px;z-index:3;text-align:left}
+.cbtn{min-height:34px;height:34px;padding:0 12px;font-size:14px;font-weight:500;background:rgba(59,42,20,.08);color:var(--ink);display:flex;align-items:center;gap:8px}
+.cbtn::after{content:"";width:6px;height:6px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-135deg);margin-top:3px;transition:transform .2s}
+.cbtn[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.cbtn[aria-expanded=true]::after{border-color:var(--paper);transform:rotate(45deg);margin-top:-3px}
+.cpop{position:absolute;right:0;bottom:calc(100% + 6px);flex-direction:column;margin:0;width:max-content;box-shadow:0 10px 26px rgba(59,42,20,.25)}
+.cpop button{min-height:40px;height:40px;font-size:14px;text-align:left}
+#pgs{position:relative}
+#pgs img{position:absolute;left:0;width:100%;height:auto;aspect-ratio:1;mix-blend-mode:multiply;z-index:1}
+#pgs .gt{aspect-ratio:480/420}
+#pgs .gb{aspect-ratio:480/405}
+#pgs .gt img{top:-4.76%}
+#pgs .gb img{top:-12.35%}
+#pgs img.cmid{left:54.58%;width:20.42%;aspect-ratio:98/70;top:46.61%}
+.pair.gk .card{aspect-ratio:480/825}
+.pair.gk .card:first-child>#pic{display:none}
 #tnone{color:var(--mute);font-size:15px;padding:0 15%}
 .tcorner{position:absolute;right:18px;bottom:12px;display:flex;align-items:baseline;gap:8px}
 #tsol{font:900 clamp(30px,8vw,52px)/1 "Noto Sans TC",sans-serif;color:var(--ink)}
@@ -131,6 +165,25 @@ body.tuner .wrap>:not(.tabs):not(#tuner){display:none}
 .demo span{font-size:15px;min-width:6.5em}
 .demo input{flex:1;min-width:140px;height:44px;accent-color:var(--red)}
 #dval{min-width:3em;text-align:right;padding-right:8px}
+.nseg{flex-wrap:wrap;gap:4px}
+.nseg button{flex:1 0 auto;min-width:48px;padding:0 6px}
+.ntab{display:grid;grid-template-columns:auto minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr) 14px minmax(0,1fr);gap:3px;align-items:center}
+.ntab button{height:36px;min-height:36px;font-size:13px;padding:0;border-radius:8px}
+.ntab span{min-width:0}
+.nh{text-align:center;font-size:14px;font-weight:700;color:var(--mute)}
+.nr{padding:0 6px}
+.ntab{flex:1 1 100%}
+.ntab{gap:0;align-items:stretch;border-top:1px solid rgba(59,42,20,.3);border-left:1px solid rgba(59,42,20,.3)}
+.ntab>*{border-right:1px solid rgba(59,42,20,.3);border-bottom:1px solid rgba(59,42,20,.3);border-radius:0;display:flex;align-items:center;justify-content:center;min-height:34px}
+.ntab button{background:transparent;color:var(--ink);font-weight:400;height:34px;min-height:34px;border-radius:0}
+.ntab button:hover{background:rgba(59,42,20,.08)}
+.ntab button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.ntab .nh{background:rgba(59,42,20,.07);color:var(--ink)}
+.ntab{border:1px solid rgba(59,42,20,.3);border-radius:10px;overflow:hidden}
+.ntab>:nth-child(13n){border-right:0}
+.ntab>:nth-last-child(-n+13){border-bottom:0}
+.ntab button{min-width:0}
+.nseg button:disabled{opacity:.35;cursor:default}
 .demo button{font-weight:500;font-size:15px;background:rgba(59,42,20,.08);color:var(--ink)}
 .demo button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 
@@ -168,11 +221,27 @@ body.micv .wrap{max-width:1120px}
 .pair.one.cbg #cs[data-s=Mi]{font-size:74cqw}
 .pair.one.cbg #cs[data-s=Fa],.pair.one.cbg #cs[data-s=La]{font-size:76cqw}
 .pair.one.cbg #cs[data-s=Si]{font-size:90cqw}
+.pair.one.cbg #cs.abc{font-size:62cqw}
 .pair.one.cbg .cdial{position:absolute;right:18px;bottom:12px}
 .pair.mic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:14px;align-items:stretch}
 .pair.mic .card:first-child{width:auto}
 .pair.mic .tcard{display:contents}
+.pair.mic .cmenu{display:none}
+.pair.mic .tcard.grand .tsq{aspect-ratio:480/825}
+.pair.mic .tcard.grand .oarr.up{top:5.3%}
+.pair.mic .tcard.grand .oarr.down{top:91%}
+.pair.mic>.card:first-child,.pair.mic .tsq{align-self:start}
 @media(max-width:760px){.pair.mic{grid-template-columns:minmax(0,1fr) auto auto}.pair.mic .card:first-child{grid-column:1/-1}}
+
+.ntab#rtab{grid-template-columns:auto repeat(7,minmax(0,1fr))}
+#rtab>:nth-child(13n){border-right:1px solid rgba(59,42,20,.3)}
+#rtab>:nth-last-child(-n+13){border-bottom:1px solid rgba(59,42,20,.3)}
+#rtab>:nth-child(8n){border-right:0}
+#rtab>:nth-last-child(-n+8){border-bottom:0}
+.strips{display:flex;flex-direction:column;gap:6px}
+.strip.off{opacity:.35;pointer-events:none}
+.rall{min-height:30px;height:30px;padding:0 12px;margin-left:10px;font-size:14px;font-weight:500;background:rgba(59,42,20,.08);color:var(--ink)}
+.ntab button:disabled{opacity:1;color:rgba(59,42,20,.25);background:rgba(59,42,20,.03);cursor:default}
 </style>
 <meta name="theme-color" content="#f6d28f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -190,13 +259,14 @@ body.micv .wrap{max-width:1120px}
   <section id="tuner">
     <h1>收音測試</h1>
     <div class="tcard quiet" id="tcard">
-      <div class="tsq"><img id="timg" alt="五線譜上最接近的音" hidden><span id="tnone">開始收音後，這裡會顯示這個音在五線譜上的位置</span><div class="tcorner" aria-live="polite"><span id="tabc"></span><span id="tsol">—</span></div></div>
+      <div class="tsq"><img id="timg" alt="五線譜上最接近的音" hidden><div class="gs" id="gstaff" hidden><div class="gt"><img id="gimgT" alt="高音譜"></div><div class="gb"><img id="gimgB" alt="低音譜"></div><img id="cmid" class="cmid" src="img/c_mid.png" alt="中央 Do" hidden></div><div class="cmenu"><button type="button" class="cbtn" id="clefbtn" aria-expanded="false" aria-controls="clefseg" aria-label="譜表顯示方式"><span id="cleflab"></span></button><div class="views cpop" id="clefseg" hidden role="group" aria-label="譜表顯示方式"><button type="button" data-k="treble">高音譜</button><button type="button" data-k="bass">低音譜</button><button type="button" data-k="both">高＋低</button></div></div><span class="oarr" id="oarr" hidden aria-hidden="true"><svg viewBox="0 0 40 22"><polygon points="20,2.5 37.5,19.5 2.5,19.5"/></svg></span><span id="tnone">開始收音後，這裡會顯示這個音在五線譜上的位置</span><div class="tcorner" aria-live="polite"><span id="tabc"></span><span id="tsol">—</span></div></div>
       <div class="meter" aria-hidden="true"><div class="mscale"><span>偏高</span><span>準</span><span>偏低</span></div><div class="mbar"><i class="mid"></i><b id="mneedle"></b><span id="mcent"></span></div></div>
       <div class="vol" aria-hidden="true"><span class="vlab">音量</span><div class="vbar"><i id="vfill"></i></div><b id="vdb">—</b></div>
       <div class="tread" aria-live="polite"><div id="thz">按「開始收音」，對著麥克風唱或彈一個音</div><div id="mtxt"></div></div>
     </div>
     <div class="tctrl" id="tctrlx"><button id="tgo" type="button" aria-pressed="false">開始收音</button><label class="per"><span class="box"><span class="pre">A4 =</span><input id="tref" type="number" min="400" max="480" step="1" value="442" inputmode="numeric" aria-label="基準音 A4 的頻率"><span class="unit" aria-hidden="true">Hz</span><span class="stk"><button class="step" id="tfplus" type="button" aria-label="基準音加 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tfminus" type="button" aria-label="基準音減 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label></div>
-    <div class="demo" id="demo"><span>示範 Mi 偏差</span><input type="range" id="dslide" min="-50" max="50" step="1" value="0" aria-label="示範 Mi 的偏差音分"><b id="dval">0</b></div>
+    <div class="demo"><div class="seg nseg ntab" id="nseg" role="group" aria-label="指定示範的音"></div></div>
+    <div class="demo" id="demo"><span>示範偏差</span><input type="range" id="dslide" min="-50" max="50" step="1" value="0" aria-label="示範音的偏差音分"><b id="dval">0</b></div>
     <div class="demo"><span>示範音量</span><input type="range" id="dvol" min="-60" max="0" step="1" value="-20" aria-label="示範音量（dB）"><b id="dvval">−20</b></div>
     <p id="tmsg" aria-live="polite"></p>
   </section>
@@ -204,7 +274,7 @@ body.micv .wrap{max-width:1120px}
   <button class="opt ocs" id="oc" type="button" aria-expanded="false" aria-controls="cstyle"><span>卡片樣式：<b id="clabel"></b></span></button>
   <div class="views" id="cstyle" role="group" aria-label="單張卡片的唱名顯示方案" hidden><button type="button" data-c="s1">方案一：兩張卡片</button><button type="button" data-c="s2">方案二：唱名在角落</button><button type="button" data-c="s3">方案三：淡字在譜後</button></div>
   <div class="pair" id="pair">
-    <div class="card"><img id="pic" alt="五線譜上的一個音"><div class="corner"><span id="cs"></span><span class="dial cdial" id="cdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="carc" cx="50" cy="50" r="44"/></svg></span></div><div class="dial pd1" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc2" cx="50" cy="50" r="44"/></svg></div></div>
+    <div class="card"><img id="pic" alt="五線譜上的一個音"><div class="gs" id="pgs" hidden><div class="gt"><img id="pT" alt="高音譜"></div><div class="gb"><img id="pB" alt="低音譜"></div><img id="pmid" class="cmid" src="img/c_mid.png" alt="中央 Do" hidden></div><div class="corner"><span id="cs"></span><span class="dial cdial" id="cdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="carc" cx="50" cy="50" r="44"/></svg></span></div><div class="dial pd1" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc2" cx="50" cy="50" r="44"/></svg></div></div>
     <div class="card">
       <div id="ans"><div id="name"></div><div id="sub"></div></div>
       <span class="dial rdial" id="rdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="rarc" cx="50" cy="50" r="44"/></svg></span>
@@ -227,77 +297,88 @@ body.micv .wrap{max-width:1120px}
     <div class="dots" id="dots" aria-hidden="true"></div>
   </div>
   <div class="opts">
-    <button class="opt" id="om" type="button" aria-expanded="false" aria-controls="pm"><span>答案顯示：<b id="mlabel"></b></span></button>
-    <button class="opt" id="or" type="button" aria-expanded="false" aria-controls="pr"><span>抽選範圍：<b id="rshort"></b></span></button>
-    <button class="opt" id="ow" type="button" aria-expanded="false" aria-controls="pw"><span>抽選方式：<b id="wlabel"></b></span></button>
+    <button class="opt" id="om" type="button" aria-expanded="false" aria-controls="pm"><span>答案顯示<b id="mlabel" hidden></b></span></button>
+    <button class="opt" id="or" type="button" aria-expanded="false" aria-controls="pr"><span>抽選範圍<b id="rshort" hidden></b></span></button>
+    <button class="opt" id="ok" type="button" aria-expanded="false" aria-controls="pk"><span>譜表顯示<b id="klabel" hidden></b></span></button>
   </div>
-  <div class="mode" id="pw" hidden><div class="seg" id="wseg">
-    <button type="button" data-w="rand">完全隨機</button><button type="button" data-w="near">上一個音 ±3 個音</button>
+  <div class="mode" id="pk" hidden><div class="seg" id="kseg">
+    <button type="button" data-k="t">高音譜</button><button type="button" data-k="b">低音譜</button><button type="button" data-k="g">高＋低</button>
   </div></div>
   <div class="mode" id="pm" hidden><div class="seg" id="seg">
     <button type="button" data-m="both">兩者都顯示</button><button type="button" data-m="sol">唱名</button><button type="button" data-m="abc">音名</button>
   </div></div>
   <div class="rng" id="pr" hidden>
     <div class="rhead">抽選範圍：<b id="rcount"></b></div>
-    <div class="strip" id="strip"><img id="simg" src="img/strip.png" alt="從中央 Do 到倍高音 Do 的五線譜">
-      <div class="dim" id="dl"></div><div class="dim" id="dr"></div><div class="sel" id="sel"></div>
-      <div class="hd" id="ha" role="slider" tabindex="0" aria-label="範圍起點" aria-valuemin="0" aria-valuemax="14"></div>
-      <div class="hd" id="hb" role="slider" tabindex="0" aria-label="範圍終點" aria-valuemin="0" aria-valuemax="14"></div>
-    </div>
-    <div class="seg lseg" id="lseg" role="group" aria-label="線或間"><button type="button" data-l="all">全部</button><button type="button" data-l="line">只抽線上的音</button><button type="button" data-l="space">只抽間上的音</button></div>
-    <div class="rtip">拖動紅色把手，或直接點五線譜上的音來調整範圍</div>
+    <div class="strips" id="strips"></div>
+    <div class="rtip">拖動紅色把手，或直接點五線譜上的音來調整範圍；灰色的那行不在目前的譜表裡</div>
   </div>
 </div>
 <script>
 {
 const $=id=>document.getElementById(id);
 const S=['Do','Re','Mi','Fa','Sol','La','Si'],L='CDEFGAB';
-const notes=Array.from({length:15},(_,i)=>{const k=i%7,o=4+Math.floor(i/7);return{f:`img/${String(i+1).padStart(2,'0')}_${S[k]}_${L[k]}${o}.png`,s:S[k],n:L[k]+o,p:i<7?'':i<14?'高音 ':'倍高音 '}});
-for(const t of notes){const im=new Image();im.src=t.f}
+const PRE=['倍低音 ','低音 ','','高音 ','倍高音 '];
+const notes=Array.from({length:29},(_,d)=>{const k=d%7,o=2+Math.floor(d/7);return{d,s:S[k],n:L[k]+o,p:PRE[o-2],tf:d>=14?`img/${String(d-13).padStart(2,'0')}_${S[k]}_${L[k]}${o}.png`:d>=12?`img/t_${L[k]}${o}.png`:null,bf:d<=16?`img/b_${L[k]}${o}.png`:null}});
+for(const t of notes)for(const f of [t.tf,t.bf])if(f){const im=new Image();im.src=f}
+let K='t';try{const k=localStorage.getItem('sightClef');if(['t','b','g'].includes(k))K=k}catch(e){}
+const nd=(k,i)=>k==='t'?12+i:i;const NMX=16;
 let mode='both';try{const m=localStorage.getItem('sightMode');if(['both','sol','abc'].includes(m))mode=m}catch(e){}
-const paintM=()=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===mode?'true':'false');$('name').style.display=mode==='abc'?'none':'';$('sub').style.display=mode==='sol'?'none':'';$('ans').classList.toggle('only',mode!=='both');$('mlabel').textContent={both:'兩者',sol:'唱名',abc:'音名'}[mode]};
-$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;paintM();try{localStorage.setItem('sightMode',mode)}catch(e){}});
+let lastT=null;
+const isOne=()=>document.getElementById('pair').classList.contains('one');
+const emode=()=>isOne()&&mode==='both'?'sol':mode;
+const setCs=()=>{if(!lastT)return;const ab=emode()==='abc',v=ab?lastT.n:lastT.s,c=$('cs');c.textContent=v;c.dataset.s=v;c.classList.toggle('abc',ab)};
+const paintM=()=>{const one=isOne(),em=emode();for(const b of $('seg').children){b.hidden=one&&b.dataset.m==='both';b.setAttribute('aria-pressed',b.dataset.m===em?'true':'false')}setCs();$('name').style.display=mode==='abc'?'none':'';$('sub').style.display=mode==='sol'?'none':'';$('ans').classList.toggle('only',mode!=='both');$('mlabel').textContent={both:'兩者',sol:'唱名',abc:'音名'}[mode]};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(isOne()&&b.dataset.m==='both')return;mode=b.dataset.m;closeP();paintM();try{localStorage.setItem('sightMode',mode)}catch(e){}});
 paintM();
-let walk='rand';try{const w=localStorage.getItem('sightWalk');if(['rand','near'].includes(w))walk=w}catch(e){}
-const paintW=()=>{for(const b of $('wseg').children)b.setAttribute('aria-pressed',b.dataset.w===walk?'true':'false');$('wlabel').textContent=walk==='near'?'±3 音':'完全隨機'};
-$('wseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;walk=b.dataset.w;paintW();try{localStorage.setItem('sightWalk',walk)}catch(e){}});
-paintW();
-const on=notes.map(()=>true);
-let lp='all';try{const l=localStorage.getItem('sightLine');if(['all','line','space'].includes(l))lp=l}catch(e){}
-let ra=0,rb=14;
-try{const o=JSON.parse(localStorage.getItem('sightRange2'));if(o&&o.a>=0&&o.b<=14&&o.a<=o.b){ra=o.a;rb=o.b}}catch(e){}
-const X=i=>(70+50*i)/840*100;
-const nm=i=>notes[i].p+notes[i].s+' '+notes[i].n;
-const paintR=()=>{on.forEach((_,i)=>on[i]=i>=ra&&i<=rb&&(lp==='all'||(i%2===0)===(lp==='line')));if(!on.some(x=>x))on.forEach((_,i)=>on[i]=i>=ra&&i<=rb);
-  for(const b of $('lseg').children)b.setAttribute('aria-pressed',b.dataset.l===lp?'true':'false');
-  {const s=lp==='line'?'img/strip_line.png':lp==='space'?'img/strip_space.png':'img/strip.png';if($('simg').getAttribute('src')!==s)$('simg').src=s}
-  $('dl').style.left=X(0)+'%';$('dl').style.width=(X(ra)-X(0))+'%';
-  $('dr').style.left=X(rb+1)+'%';$('dr').style.right='0';$('dr').style.display=rb===14?'none':'';
-  $('sel').style.left=X(ra)+'%';$('sel').style.width=(X(rb+1)-X(ra))+'%';
-  $('ha').style.left=X(ra)+'%';$('hb').style.left=X(rb+1)+'%';
-  $('ha').setAttribute('aria-valuenow',ra);$('ha').setAttribute('aria-valuetext',nm(ra));
-  $('hb').setAttribute('aria-valuenow',rb);$('hb').setAttribute('aria-valuetext',nm(rb));
-  $('rcount').textContent=(ra===rb?nm(ra):nm(ra)+' ～ '+nm(rb))+'（'+on.filter(Boolean).length+' 個音）';$('rshort').textContent=(ra===0&&rb===14?'全部':notes[ra].n+'～'+notes[rb].n)+(lp==='line'?'・線上':lp==='space'?'・間上':'')};
-$('lseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lp=b.dataset.l;try{localStorage.setItem('sightLine',lp)}catch(e){}applyR()});
-const applyR=()=>{paintR();try{localStorage.setItem('sightRange2',JSON.stringify({a:ra,b:rb}))}catch(e){}if(typeof cur==='number'&&!on[cur])drawNow()};
-const strip=$('strip');let drag=null,edge=false;
-const colAt=(x,edge)=>{const r=strip.getBoundingClientRect(),u=(x-r.left)/r.width*840;return Math.max(0,Math.min(14,edge?Math.round((u-70)/50)-(edge==='b'?1:0):Math.floor((u-70)/50)))};
-const moveTo=x=>{if(drag==='a')ra=Math.min(colAt(x,edge?'a':0),rb);else rb=Math.max(colAt(x,edge?'b':0),ra);paintR()};
-strip.addEventListener('pointerdown',e=>{e.preventDefault();edge=e.target.classList.contains('hd');if(e.target.id==='ha')drag='a';else if(e.target.id==='hb')drag='b';else{const c=colAt(e.clientX);if(c<ra)drag='a';else if(c>rb)drag='b';else drag=(c-ra<=rb-c)?'a':'b';if(drag==='a')ra=c;else rb=c;paintR()}strip.setPointerCapture(e.pointerId)});
-strip.addEventListener('pointermove',e=>{if(drag)moveTo(e.clientX)});
-const endDrag=()=>{if(drag){drag=null;applyR()}};
-strip.addEventListener('pointerup',endDrag);strip.addEventListener('pointercancel',endDrag);
-for(const [id,k] of [['ha','a'],['hb','b']])$(id).addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:e.key==='ArrowRight'||e.key==='ArrowUp'?1:0;if(!d)return;e.preventDefault();if(k==='a')ra=Math.max(0,Math.min(rb,ra+d));else rb=Math.min(14,Math.max(ra,rb+d));applyR()});
+const walk='rand';
+const R={t:{a:0,b:NMX},b:{a:0,b:NMX}};
+{const ld=(key,old,off)=>{try{const o=JSON.parse(localStorage.getItem(key));if(o&&o.a>=0&&o.b<=NMX&&o.a<=o.b)return o}catch(e){}try{const o=JSON.parse(localStorage.getItem(old));if(o&&o.a>=0&&o.b<=14&&o.a<=o.b)return{a:o.a+off,b:o.b+off}}catch(e){}return{a:0,b:NMX}};R.t=ld('sightRT','sightRange2',2);R.b=ld('sightRB','sightRangeB',0)}
+const inK=d=>K==='t'?d>=14:K==='b'?d<=14:true;
+const poolKeys=()=>{const a=[];if(K!=='b')for(let i=R.t.a;i<=R.t.b;i++)a.push('t'+nd('t',i));if(K!=='t')for(let i=R.b.a;i<=R.b.b;i++){if(K==='g'&&i===14&&a.includes('t14'))continue;a.push('b'+i)}return a};
+let on=[];
+const X=i=>(70+50*i)/940*100;
+const nm=(k,i)=>{const t=notes[nd(k,i)];return t.p+t.s+' '+t.n};
+const rshortOf=k=>{const r=R[k];return r.a===0&&r.b===NMX?'全部':notes[nd(k,r.a)].n+'～'+notes[nd(k,r.b)].n};
+const rtext=k=>{const r=R[k];return r.a===r.b?nm(k,r.a):nm(k,r.a)+' ～ '+nm(k,r.b)};
+const SE={};
+for(const k of ['t','b']){const el=document.createElement('div');el.className='strip';el.innerHTML='<img src="img/strip3'+(k==='b'?'_b':'')+'.png" alt="'+(k==='b'?'從倍低音 Do 到上加二線 Mi 的低音譜':'從下加二線 La 到倍高音 Do 的高音譜')+'"><div class="dim dl"></div><div class="dim dr"></div><div class="sel"></div><div class="hd ha" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍起點" aria-valuemin="0" aria-valuemax="16"></div><div class="hd hb" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍終點" aria-valuemin="0" aria-valuemax="16"></div>';
+  $('strips').appendChild(el);SE[k]=el;
+  const q=c=>el.querySelector('.'+c);let drag=null,edge=false;
+  const colAt=(x,ed)=>{const r=el.getBoundingClientRect(),u=(x-r.left)/r.width*940;return Math.max(0,Math.min(NMX,ed?Math.round((u-70)/50)-(ed==='b'?1:0):Math.floor((u-70)/50)))};
+  const moveTo=x=>{const r=R[k];if(drag==='a')r.a=Math.min(colAt(x,edge?'a':0),r.b);else r.b=Math.max(colAt(x,edge?'b':0),r.a);paintR()};
+  el.addEventListener('pointerdown',e=>{if(el.classList.contains('off'))return;e.preventDefault();const r=R[k];edge=e.target.classList.contains('hd');if(e.target.classList.contains('ha'))drag='a';else if(e.target.classList.contains('hb'))drag='b';else{const c=colAt(e.clientX);if(c<r.a)drag='a';else if(c>r.b)drag='b';else drag=(c-r.a<=r.b-c)?'a':'b';if(drag==='a')r.a=c;else r.b=c;paintR()}el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(drag)moveTo(e.clientX)});
+  const endDrag=()=>{if(drag){drag=null;applyR()}};
+  el.addEventListener('pointerup',endDrag);el.addEventListener('pointercancel',endDrag);
+  for(const h of ['a','b'])q('h'+h).addEventListener('keydown',e=>{const dd=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:e.key==='ArrowRight'||e.key==='ArrowUp'?1:0;if(!dd)return;e.preventDefault();const r=R[k];if(h==='a')r.a=Math.max(0,Math.min(r.b,r.a+dd));else r.b=Math.min(NMX,Math.max(r.a,r.b+dd));applyR()});
+}
+const paintR=()=>{on=poolKeys();
+  for(const k of ['t','b']){const el=SE[k],r=R[k],q=c=>el.querySelector('.'+c);
+    el.classList.toggle('off',K!=='g'&&K!==k);
+    q('dl').style.left=X(0)+'%';q('dl').style.width=(X(r.a)-X(0))+'%';
+    q('dr').style.left=X(r.b+1)+'%';q('dr').style.right='0';q('dr').style.display=r.b===NMX?'none':'';
+    q('sel').style.left=X(r.a)+'%';q('sel').style.width=(X(r.b+1)-X(r.a))+'%';
+    q('ha').style.left=X(r.a)+'%';q('hb').style.left=X(r.b+1)+'%';
+    q('ha').setAttribute('aria-valuenow',r.a);q('ha').setAttribute('aria-valuetext',nm(k,r.a));
+    q('hb').setAttribute('aria-valuenow',r.b);q('hb').setAttribute('aria-valuetext',nm(k,r.b))}
+  const n=on.length;
+  $('rcount').textContent=(K==='g'?'高音譜 '+rtext('t')+'・低音譜 '+rtext('b'):rtext(K))+'（'+n+' 個音）';
+  $('rshort').textContent=K==='g'?(R.t.a===0&&R.t.b===NMX&&R.b.a===0&&R.b.b===NMX?'全部':'高 '+rshortOf('t')+'・低 '+rshortOf('b')):rshortOf(K)};
+const setK=k=>{K=k;for(const b of $('kseg').children)b.setAttribute('aria-pressed',b.dataset.k===K?'true':'false');$('klabel').textContent={t:'高音譜',b:'低音譜',g:'高＋低'}[K];pair.classList.toggle('gk',K==='g');$('pgs').hidden=K!=='g';window.syncClef&&window.syncClef()};
+$('kseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeP();setK(b.dataset.k);try{localStorage.setItem('sightClef',K)}catch(e){}cur=-1;applyR()});
+const applyR=()=>{paintR();try{localStorage.setItem('sightRT',JSON.stringify(R.t));localStorage.setItem('sightRB',JSON.stringify(R.b))}catch(e){}if(!on.includes(cur))drawNow()};
 paintR();
-const PANELS=[['om','pm'],['or','pr'],['ow','pw'],['oc','cstyle']];
+const PANELS=[['om','pm'],['or','pr'],['oc','cstyle'],['ok','pk']];
+const closeP=()=>{for(const [b2,p2] of PANELS){$(p2).hidden=true;$(b2).setAttribute('aria-expanded','false')}};
 for(const [b,pn] of PANELS)$(b).addEventListener('click',()=>{const open=$(pn).hidden;for(const [b2,p2] of PANELS){$(p2).hidden=true;$(b2).setAttribute('aria-expanded','false')}if(open){$(pn).hidden=false;$(b).setAttribute('aria-expanded','true')}});
 const C=2*Math.PI*44,pair=$('pair'),ans=$('ans'),rd=$('rdial'),rarc=$('rarc'),parc=$('parc');
+setK(K);paintR();
 rarc.style.strokeDasharray=C;parc.style.strokeDasharray=C;
 const carc=$('carc'),cdial=$('cdial'),cs=$('cs'),parc2=$('parc2');carc.style.strokeDasharray=C;parc2.style.strokeDasharray=C;
 let top='normal',sch='s1';try{const v=localStorage.getItem('sightView');if(v==='mic')top='mic';else if(v==='one')sch=localStorage.getItem('sightCStyle')==='bg'?'s3':'s2';const s=localStorage.getItem('sightSch');if(['s1','s2','s3'].includes(s))sch=s;const t=localStorage.getItem('sightTop');if(['normal','mic'].includes(t))top=t}catch(e){}
 let view='two';const calcV=()=>{view=top==='mic'?'mic':sch==='s1'?'two':'one'};calcV();
-const paintV=()=>{calcV();for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===top?'true':'false');{const shown=top==='mic'&&sch==='s1'?'s2':sch;for(const b of $('cstyle').children){b.setAttribute('aria-pressed',b.dataset.c===shown?'true':'false');if(b.dataset.c==='s1')b.hidden=top==='mic'}$('clabel').textContent={s1:'方案一',s2:'方案二',s3:'方案三'}[shown];pair.classList.toggle('cbg',sch==='s3')}pair.classList.toggle('one',view!=='two');pair.classList.toggle('mic',view==='mic');document.body.classList.toggle('micv',view==='mic');placeT()};
-function placeT(){const tc=$('tcard'),tl=$('tctrlx');if(!placeT.a){placeT.a=document.createComment('t');tc.before(placeT.a);placeT.b=document.createComment('c');tl.before(placeT.b)}if(view==='mic'&&!document.body.classList.contains('tuner')){if(tc.dataset.demo){delete tc.dataset.demo;$('timg').hidden=true;$('tnone').hidden=false;$('tnone').textContent='開始收音後，這裡會顯示這個音在五線譜上的位置';$('mneedle').style.top='50%';$('mneedle').classList.remove('ok');$('mcent').textContent='';setDb(-Infinity);tdim(true)}pair.appendChild(tc);pair.after(tl)}else{placeT.a.after(tc);placeT.b.after(tl)}}
+const paintV=()=>{calcV();for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===top?'true':'false');{const shown=top==='mic'&&sch==='s1'?'s2':sch;for(const b of $('cstyle').children){b.setAttribute('aria-pressed',b.dataset.c===shown?'true':'false');if(b.dataset.c==='s1')b.hidden=top==='mic'}$('clabel').textContent={s1:'方案一',s2:'方案二',s3:'方案三'}[shown];pair.classList.toggle('cbg',sch==='s3')}pair.classList.toggle('one',view!=='two');pair.classList.toggle('mic',view==='mic');document.body.classList.toggle('micv',view==='mic');placeT();paintM();window.syncClef&&window.syncClef()};
+function placeT(){const tc=$('tcard'),tl=$('tctrlx');if(!placeT.a){placeT.a=document.createComment('t');tc.before(placeT.a);placeT.b=document.createComment('c');tl.before(placeT.b)}if(view==='mic'&&!document.body.classList.contains('tuner')){if(tc.dataset.demo){delete tc.dataset.demo;clearNote();$('mneedle').style.top='50%';$('mneedle').classList.remove('ok');$('mcent').textContent='';setDb(-Infinity);tdim(true)}pair.appendChild(tc);pair.after(tl)}else{placeT.a.after(tc);placeT.b.after(tl)}}
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;top=b.dataset.v;if(top!=='mic'&&mic)stopMic();paintV();try{localStorage.setItem('sightTop',top)}catch(e){}});
 paintV();
 $('cstyle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sch=b.dataset.c;$('cstyle').hidden=true;$('oc').setAttribute('aria-expanded','false');paintV();try{localStorage.setItem('sightSch',sch)}catch(e){}});
@@ -307,8 +388,9 @@ try{const s=localStorage.getItem('sightDelay');if(s!==null&&Number(s)>=0)D=Math.
 $('per').value=P;$('del').value=D.toFixed(1);
 let cur=-1,rEnd=0,rDur=1,raf=0,nextAt=0;
 const rstep=()=>{const left=rEnd-Date.now();if(left<=0){rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display='';return}const o=-C*(1-left/rDur);rarc.style.strokeDashoffset=o;carc.style.strokeDashoffset=o;raf=requestAnimationFrame(rstep)};
-const show=()=>{const inR=notes.map((_,k)=>k).filter(k=>on[k]);let pool=inR.filter(k=>k!==cur);if(walk==='near'&&cur>=0&&on[cur]){const nb=pool.filter(k=>Math.abs(k-cur)<=3);if(nb.length)pool=nb}if(!pool.length)pool=inR;const i=pool[Math.floor(Math.random()*pool.length)];cur=i;const t=notes[i];
-  $('pic').src=t.f;$('name').textContent=t.s;cs.textContent=t.s;cs.dataset.s=t.s;$('sub').textContent=t.n;
+const show=()=>{if(!on.length)return;const cd=typeof cur==='string'?Number(cur.slice(1)):null;let pool=on.filter(x=>Number(x.slice(1))!==cd);if(!pool.length)pool=on;const key=pool[Math.floor(Math.random()*pool.length)];cur=key;const kk=key[0],d=Number(key.slice(1)),t=notes[d];
+  if(K==='g'){$('pmid').hidden=d!==14;$('pT').src=kk==='t'&&d!==14?t.tf:'img/t_blank.png';$('pB').src=kk==='b'&&d!==14?t.bf:'img/b_blank.png'}else $('pic').src=kk==='t'?t.tf:t.bf;
+  $('name').textContent=t.s;lastT=t;setCs();$('sub').textContent=t.n;
   cancelAnimationFrame(raf);
   if(tmode==='beat'){rd.style.display='none';cdial.style.display='none';ans.style.display=mOn?'none':'';cs.style.display=mOn?'none':''}else if(D>0){rDur=D*1000;rEnd=Date.now()+rDur;ans.style.display='none';rd.style.display='block';cs.style.display='none';cdial.style.display='block';rstep()}else{rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display=''}
   pair.classList.remove('flip');void pair.offsetWidth;pair.classList.add('flip')};
@@ -375,6 +457,15 @@ const detect=(buf,sr)=>{const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=bu
   if(mp<=0||mp>=m-1||mx<c[0]*0.5)return -1;const x1=c[mp-1],x2=c[mp],x3=c[mp+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;const T=a?mp-bb/(2*a):mp;const f=sr/T;return f>50&&f<2000?f:-1};
 const setVol=b=>{let db=-Infinity;if(b){let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];db=20*Math.log10(Math.sqrt(s/b.length)||1e-9)}setDb(db)};
 const setDb=db=>{const p=Math.max(0,Math.min(100,(db+60)/60*100));$('vfill').style.height=p+'%';$('vdb').textContent=db>-90?Math.round(db)+' dB':'—'};
+let clef='both',lastP=null;try{const c=localStorage.getItem('tunerClef');if(['both','treble','bass'].includes(c))clef=c}catch(e){}
+const closeClef=()=>{$('clefseg').hidden=true;$('clefbtn').setAttribute('aria-expanded','false')};
+$('clefbtn').addEventListener('click',()=>{const o=$('clefseg').hidden;$('clefseg').hidden=!o;$('clefbtn').setAttribute('aria-expanded',o?'true':'false')});
+document.addEventListener('pointerdown',e=>{if(!$('clefseg').hidden&&!e.target.closest('.cmenu'))closeClef()});
+const paintClef=()=>{$('cleflab').textContent={both:'高＋低',treble:'高音譜',bass:'低音譜'}[clef];for(const b of $('clefseg').children)b.setAttribute('aria-pressed',b.dataset.k===clef?'true':'false');$('tcard').classList.toggle('grand',clef==='both')};
+$('clefseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clef=b.dataset.k;closeClef();paintClef();try{localStorage.setItem('tunerClef',clef)}catch(e){}if(lastP)showPitch(lastP[0],lastP[1]);else blankStaff()});
+paintClef();
+window.syncClef=()=>{let want;if(document.body.classList.contains('micv'))want={t:'treble',b:'bass',g:'both'}[K];else{want='both';try{const c=localStorage.getItem('tunerClef');if(['both','treble','bass'].includes(c))want=c}catch(e){}}
+  if(want===clef)return;clef=want;paintClef();try{if(lastP)showPitch(lastP[0],lastP[1]);else blankStaff()}catch(e){}};
 let mic=null,an=null,tIv=0,tbuf=null,hist=[];
 const tdim=on=>{$('tcard').classList.toggle('quiet',on)};
 const showPitch=(f,extra)=>{const mm=69+12*Math.log2(f/REF),n=Math.round(mm),c=Math.round((mm-n)*100),pc=((n%12)+12)%12,oc=Math.floor(n/12)-1;
@@ -382,17 +473,26 @@ const showPitch=(f,extra)=>{const mm=69+12*Math.log2(f/REF),n=Math.round(mm),c=M
   $('mneedle').style.top=(50-Math.max(-50,Math.min(50,c)))+'%';$('mneedle').classList.toggle('ok',Math.abs(c)<=5);{const mc=$('mcent');mc.style.top=$('mneedle').style.top;mc.textContent=Math.abs(c)<=5?'':c>0?'+'+c:'−'+(-c);mc.classList.toggle('ok',Math.abs(c)<=5)}
   $('mtxt').textContent=Math.abs(c)<=5?'音準':c>0?'偏高 '+c+' 音分':'偏低 '+(-c)+' 音分';
   const k=NI[pc],L1=['C','Cs','D','Ds','E','F','Fs','G','Gs','A','As','B'][pc];let src='';
-  if(n>=60&&n<=84)src=k>=0?notes[(oc-4)*7+k].f:'img/t_'+L1+oc+'.png';else if(n>=36&&n<60)src='img/b_'+L1+oc+'.png';
-  if(src){if($('timg').getAttribute('src')!==src)$('timg').src=src;$('timg').hidden=false;$('tnone').hidden=true}else{$('timg').hidden=true;$('tnone').hidden=false;$('tnone').textContent='超出譜圖範圍（C2～C6）'}
+  const tsrc=n>=60&&n<=84?(k>=0?notes[(oc-4)*7+k].f:'img/t_'+L1+oc+'.png'):n>=57&&n<60?'img/t_'+L1+oc+'.png':'',bsrc=n>=36&&n<=64?'img/b_'+L1+oc+'.png':'';
+  lastP=[f,extra];
+  if(clef==='both'){if(n===60||n===61){setStaff('both','img/t_blank.png','img/b_blank.png');const cm=$('cmid');cm.src=n===61?'img/c_mid_s.png':'img/c_mid.png';cm.classList.toggle('sh',n===61);cm.hidden=false}else if(n>=60&&n<=84)setStaff('both',tsrc,'img/b_blank.png');else if(n>=36&&n<60)setStaff('both','img/t_blank.png',bsrc);else blankStaff()}
+  else if(clef==='treble'){if(tsrc)setStaff('one',tsrc);else blankStaff()}
+  else{if(bsrc)setStaff('one',bsrc);else blankStaff()}
+  {const lo=clef==='treble'?57:36,hi=clef==='bass'?64:84;setArrow(n>hi?'up':n<lo?'down':'')}
   tdim(false)};
-const stopMic=()=>{if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;clearInterval(tIv);setVol(null);$('tgo').textContent='開始收音';$('tgo').setAttribute('aria-pressed','false');tdim(true)};
+const setStaff=(m,a,b,msg)=>{$('cmid').hidden=true;const one=$('timg'),gs=$('gstaff');one.hidden=m!=='one';gs.hidden=m!=='both';$('tnone').hidden=!!m;if(m==='one'&&one.getAttribute('src')!==a)one.src=a;if(m==='both'){if($('gimgT').getAttribute('src')!==a)$('gimgT').src=a;if($('gimgB').getAttribute('src')!==b)$('gimgB').src=b}if(!m&&msg)$('tnone').textContent=msg};
+const blankStaff=()=>{if(clef==='both')setStaff('both','img/t_blank.png','img/b_blank.png');else setStaff('one',clef==='treble'?'img/t_blank.png':'img/b_blank.png')};
+const setArrow=d=>{const a=$('oarr');a.className='oarr'+(d?' '+d:'');a.hidden=!d;if(d){const f=d==='down'?'down':'up';if(clef==='both')$(f==='down'?'gimgB':'gimgT').src='img/'+(f==='down'?'b':'t')+'_'+f+'.png';else $('timg').src='img/'+(clef==='treble'?'t':'b')+'_'+f+'.png'}};
+const clearNote=()=>{lastP=null;blankStaff();setArrow('')};
+const stopMic=()=>{clearNote();if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;clearInterval(tIv);setVol(null);$('tgo').textContent='開始收音';$('tgo').setAttribute('aria-pressed','false');tdim(true)};
+clearNote();
 $('tgo').addEventListener('click',async()=>{if(mic){stopMic();return}if(mOn)mStop();
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
     mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     const src=AC.createMediaStreamSource(mic);an=AC.createAnalyser();an.fftSize=2048;src.connect(an);tbuf=new Float32Array(2048);hist=[];
     $('tgo').textContent='停止收音';$('tgo').setAttribute('aria-pressed','true');$('tmsg').textContent='';$('thz').textContent='對著麥克風唱或彈一個音';
-    tIv=setInterval(()=>{an.getFloatTimeDomainData(tbuf);setVol(tbuf);const f=detect(tbuf,AC.sampleRate);if(f>0){hist.push(f);if(hist.length>5)hist.shift();const s=[...hist].sort((x,y)=>x-y);showPitch(s[s.length>>1])}else{hist=[];tdim(true)}},70)}
+    tIv=setInterval(()=>{an.getFloatTimeDomainData(tbuf);setVol(tbuf);const f=detect(tbuf,AC.sampleRate);if(f>0){hist.push(f);if(hist.length>5)hist.shift();const s=[...hist].sort((x,y)=>x-y);showPitch(s[s.length>>1])}else{hist=[];tdim(true);clearNote()}},70)}
   catch(err){mic=null;$('tmsg').textContent='這裡沒辦法使用麥克風（網頁環境或瀏覽器不允許）。請用 HTTPS 網址打開這個網頁，並允許使用麥克風。'}});
 $('tin')&&$('tin').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(mic)stopMic();$('tmsg').textContent='分析中…';
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const au=await AC.decodeAudioData(await file.arrayBuffer());const dd=au.getChannelData(0),sr=au.sampleRate,W=2048,H=1024;
@@ -404,7 +504,13 @@ $('tin')&&$('tin').addEventListener('change',async e=>{const file=e.target.files
     showPitch(best[best.length>>1],'（錄音裡最常出現的音）');$('tmsg').textContent='錄音長 '+au.duration.toFixed(1)+' 秒，其中 '+fs.length+' 段聽得出音高。'}
   catch(err){$('tmsg').textContent='這個檔案無法讀取，請換一個錄音檔。'}});
 let demoOn=false;
-const demoShow=()=>{if(mic)stopMic();const c=Number($('dslide').value);$('dval').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';showPitch(REF*Math.pow(2,(c/100-5)/12),'（示範）');$('tmsg').textContent='';demoOn=true;$('tcard').dataset.demo='1'};
+let dm=64;try{const o=JSON.parse(localStorage.getItem('tunerDemoNote'));if(o&&o.p>=0&&o.p<12&&o.o>=2&&o.o<=6)dm=Math.min(84,12*(o.o+1)+o.p);if(o&&o.m>=36&&o.m<=84)dm=o.m}catch(e){}
+{let h='<span class="nh"></span>'+L12.map(x=>'<span class="nh">'+(x.length>1?'':x)+'</span>').join('');for(let o=2;o<=6;o++){h+='<span class="nh nr">'+o+'</span>';for(let p=0;p<12;p++){const m=12*(o+1)+p;h+=m<=84?'<button type="button" data-m="'+m+'" aria-label="'+L12[p]+o+'"'+(L12[p].length>1?' class="bk"':'')+'>'+(L12[p].length>1?'':L12[p]+o)+'</button>':'<span></span>'}}$('nseg').innerHTML=h}
+const paintN=()=>{for(const b of $('nseg').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.dataset.m)===dm?'true':'false')};
+const pickN=()=>{paintN();try{localStorage.setItem('tunerDemoNote',JSON.stringify({m:dm}))}catch(e){}demoShow()};
+$('nseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dm=Number(b.dataset.m);pickN()});
+paintN();
+const demoShow=()=>{if(mic)stopMic();const c=Number($('dslide').value);$('dval').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';const m=dm;showPitch(REF*Math.pow(2,(m-69+c/100)/12),'（示範）');$('tmsg').textContent='';demoOn=true;$('tcard').dataset.demo='1'};
 $('dslide').addEventListener('input',demoShow);
 $('dvol').addEventListener('input',()=>{if(mic)stopMic();const d=Number($('dvol').value);$('dvval').textContent=d<0?'−'+(-d):'0';setDb(d);$('tcard').dataset.demo='1'});
 let REF=442;try{const r=Math.round(Number(localStorage.getItem('tunerRef')));if(r>=400&&r<=480)REF=r}catch(e){}
@@ -417,7 +523,7 @@ let page='sight';try{if(localStorage.getItem('sightPage')==='tuner')page='tuner'
 const paintP=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===page?'true':'false');document.body.classList.toggle('tuner',page==='tuner');placeT()};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;paintP();try{localStorage.setItem('sightPage',page)}catch(e){}if(page==='tuner'){if(mOn)mStop()}else if(mic&&view!=='mic')stopMic()});
 paintP();
-drawNow();setInterval(tick,200);
+window.syncClef();drawNow();setInterval(tick,200);
 }
 </script>
 </body>
