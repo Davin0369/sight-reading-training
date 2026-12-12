@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視譜練習</title>
+<meta name="claude:search" content="五線譜視譜練習頁，像會自動翻的識譜閃卡。暖黃色背景上並排兩張方形紙卡：左邊隨機顯示一張高音譜號的全音符圖，範圍從中央 Do 到高兩個八度的 Do，右邊延遲幾秒後才顯示唱名和音名。可以設定答案延遲和自動換題的週期，也能立即抽選。標題下方可切換成單張卡片模式：只顯示一張五線譜卡，唱名寫在右下角。有兩種練習模式：延遲模式照秒數換題；節拍模式開啟節拍器，每幾小節換一題，另有「收音測試」頁，轉接麥克風或錄音檔偵測音高，顯示唱名、音名、頻率和偏高偏低。節拍模式可調速度（BPM）和拍號（2/2、3/4、4/4），第一拍重音。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+/* VOICE: calm study tool, quiet and focused
+   IDEA: a pair of flash cards pulled from a stack on a timer
+   PICTURE: the staff card and the answer card, side by side, square
+   COLOUR and TYPE: warm amber ground, paper cards, rust accent; Noto Sans TC
+   LAYOUT: one centred column: title, card pair, controls row */
+:root{color-scheme:light;--bg:#f6d28f;--paper:#fffaf0;--ink:#3b2a14;--mute:#8a6f45;--line:#efe0c2;--red:#b5532a}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,16px)}
+h1{margin:0 0 20px;font:900 clamp(26px,5vw,36px)/1.05 "Noto Sans TC",sans-serif;text-align:center;text-wrap:balance}
+.pair{display:flex;gap:16px}
+.card{position:relative;flex:1;aspect-ratio:1;background:var(--paper);border-radius:18px;box-shadow:0 20px 44px rgba(59,42,20,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.card img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
+.pair.flip .card{animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(8px) scale(.985);opacity:.4}to{transform:none;opacity:1}}
+#ans{text-align:center;width:72%}
+#name{padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--line)}
+#name,#sub{font:900 clamp(40px,11vw,92px)/1.1 "Noto Sans TC",sans-serif;color:var(--ink);white-space:nowrap}
+.dial{position:absolute;right:8px;bottom:8px;width:26px;height:26px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:12}
+.dial .trk{stroke:var(--line)}
+.dial .arc{stroke:#e0a526;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.rdial{position:static;width:56px;height:56px}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:20px;flex-wrap:nowrap}
+button{font:700 17px "Noto Sans TC",sans-serif;min-height:44px;height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--red);color:#fff;cursor:pointer;white-space:nowrap}
+#draw{flex:none;margin-right:auto;font-weight:400}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.per{display:flex;align-items:center;color:var(--ink);font-size:15px}
+.box{position:relative;display:inline-flex}
+.pre{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px}
+.unit{position:absolute;right:36px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px}
+.per input{-moz-appearance:textfield;appearance:textfield;width:160px;min-height:44px;font:16px "Noto Sans TC",sans-serif;padding:0 56px 0 76px;text-align:center;border:0;border-radius:10px;background:var(--paper);color:var(--ink)}
+.per input::-webkit-inner-spin-button,.per input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stk{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.step{min-height:0;height:18px;width:22px;padding:0;border-radius:4px;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.step svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.opts{display:flex;gap:12px;margin-top:12px}
+.opt{flex:1;min-height:44px;height:auto;padding:8px 12px;font-weight:500;font-size:15px;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:normal;text-align:left}
+.opt::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.opt[aria-expanded=true]{background:var(--ink);color:var(--paper)}
+.opt[aria-expanded=true]::after{border-color:var(--paper);transform:rotate(-135deg);margin-top:4px}
+.mode{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--paper);border-radius:12px;padding:6px}
+.mode span{font-size:16px;white-space:nowrap}
+.seg{display:flex;gap:6px;flex:1}
+.seg button{flex:1;font-weight:500;font-size:15px;background:rgba(59,42,20,.08);color:var(--ink);padding:0 8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#ans.only #name{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.rng{margin-top:12px;background:var(--paper);border-radius:12px;padding:12px 14px 14px}
+.rhead{font-size:16px;margin-bottom:8px}
+.strip{position:relative;aspect-ratio:840/240;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;border-radius:8px;overflow:hidden}
+.strip img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.dim{position:absolute;top:0;bottom:0;background:rgba(255,250,240,.72);pointer-events:none}
+.sel{position:absolute;top:0;bottom:0;box-shadow:inset 0 0 0 2px var(--red);border-radius:6px;pointer-events:none}
+.hd{position:absolute;top:0;bottom:0;width:32px;margin-left:-16px;cursor:ew-resize;outline:none}
+.hd::after{content:"";position:absolute;left:5px;bottom:6px;width:22px;height:22px;border-radius:50%;background:var(--red);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.hd:focus-visible::after{outline:3px solid var(--ink);outline-offset:2px}
+.lseg{margin-top:10px}
+.rtip{font-size:13px;color:var(--mute);margin-top:6px}
+.views{display:flex;gap:6px;width:max-content;max-width:100%;margin:0 auto 16px;background:var(--paper);border-radius:12px;padding:6px}
+.views button{font-weight:500;font-size:15px;background:transparent;color:var(--ink)}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.corner,.pd1{display:none}
+.pair.one{justify-content:center}
+.pair.one .card:nth-child(2){display:none}
+.pair.one .card:first-child{flex:none;width:min(100%,460px)}
+.pair.one .corner{display:flex;align-items:center;position:absolute;right:18px;bottom:12px}
+.pair.one .pd1{display:block;left:8px;right:auto}
+#cs{font:900 clamp(30px,8vw,52px)/1 "Noto Sans TC",sans-serif;color:var(--ink)}
+.cdial{position:static;width:40px;height:40px}
+.metro{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tm{width:auto;margin:20px 0 0}
+.tm button{flex:1}
+.tm+.ctrl{margin-top:12px}
+
+#rbt{width:150px;padding:0 56px 0 64px}
+.ocs{width:max-content;max-width:100%;margin:0 auto 12px;flex:none}
+.tabs{margin-bottom:20px}
+body:not(.tuner) #tuner{display:none}
+body.tuner .wrap>:not(.tabs):not(#tuner){display:none}
+.tcard{width:min(100%,620px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px}
+.vol{display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--paper);border-radius:18px;box-shadow:0 20px 44px rgba(59,42,20,.18);padding:14px 8px;width:62px}
+.vlab{font-size:13px;color:var(--mute)}
+.vbar{position:relative;flex:1;width:14px;border-radius:7px;background:var(--line);overflow:hidden}
+#vfill{position:absolute;left:0;right:0;bottom:0;height:0;background:#e0a526;transition:height .08s}
+#vdb{font:700 13px/1 "Noto Sans TC",sans-serif;white-space:nowrap}
+.tsq{position:relative;aspect-ratio:1;background:var(--paper);border-radius:18px;box-shadow:0 20px 44px rgba(59,42,20,.18);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+.tsq img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
+#tnone{color:var(--mute);font-size:15px;padding:0 15%}
+.tcorner{position:absolute;right:18px;bottom:12px;display:flex;align-items:baseline;gap:8px}
+#tsol{font:900 clamp(30px,8vw,52px)/1 "Noto Sans TC",sans-serif;color:var(--ink)}
+#tabc{font:700 clamp(18px,4vw,24px)/1 "Noto Sans TC",sans-serif;color:var(--mute)}
+.tread{grid-column:1/-1;background:var(--paper);border-radius:14px;padding:12px 16px;text-align:center}
+#thz{color:var(--mute);font-size:16px}
+.tcard.quiet .tcorner{opacity:.3}
+.tread{display:none}
+.meter{padding-right:14px}
+.mscale{order:2;margin-left:0;min-width:36px;font-size:15px}
+#mcent{position:absolute;left:calc(100% + 15px);z-index:1;background:var(--paper);padding:2px 0;top:50%;transform:translateY(-50%);font:700 15px/1 "Noto Sans TC",sans-serif;color:var(--red);white-space:nowrap;transition:top .1s}
+#mcent.ok{color:#3d7a3a}
+.tcard.quiet #mcent{opacity:.3}
+.tcorner{display:none}
+.meter{display:flex;gap:6px;background:var(--paper);border-radius:18px;box-shadow:0 20px 44px rgba(59,42,20,.18);padding:14px 10px}
+.mbar{position:relative;width:12px;border-radius:6px;background:var(--line);margin:8px 9px}
+.mbar .mid{position:absolute;top:50%;left:-6px;right:-6px;height:2px;margin-top:-1px;background:var(--ink)}
+#mneedle{position:absolute;top:50%;left:-9px;width:30px;height:6px;margin-top:-3px;border-radius:3px;background:var(--red);transition:top .1s}
+#mneedle.ok{background:#3d7a3a}
+.mscale{display:flex;flex-direction:column;justify-content:space-between;font-size:13px;color:var(--mute);white-space:nowrap}
+#mtxt{font-weight:700;margin-top:4px;min-height:1.55em}
+.tctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:20px}
+#tgo[aria-pressed=true]{background:var(--ink)}
+.fbtn{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+.fbtn input{position:absolute;opacity:0;width:1px;height:1px}
+.fbtn:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+#tmsg{margin:12px 0 0;font-size:15px}
+.thint{font-size:13px;color:var(--mute);margin-top:6px}
+#tref{width:150px;padding:0 56px 0 62px}
+.demo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;background:var(--paper);border-radius:12px;padding:6px 6px 6px 14px}
+.demo span{font-size:15px;min-width:6.5em}
+.demo input{flex:1;min-width:140px;height:44px;accent-color:var(--red)}
+#dval{min-width:3em;text-align:right;padding-right:8px}
+.demo button{font-weight:500;font-size:15px;background:rgba(59,42,20,.08);color:var(--ink)}
+.demo button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+@media (prefers-reduced-motion:reduce){#mneedle{transition:none}}
+.bpop{position:absolute;top:calc(100% + 6px);left:0;z-index:20;width:min(300px,90vw);max-height:236px;overflow-y:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:var(--paper);border-radius:12px;box-shadow:0 14px 32px rgba(59,42,20,.28)}
+.bpop button{min-height:40px;height:40px;padding:0;font-weight:500;font-size:15px;background:rgba(59,42,20,.08);color:var(--ink)}
+.bpop button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+body:not(.beat) .metro,body:not(.beat) #mgo{display:none}
+body.beat .ctrl{display:none}
+body.beat .card .dial:not(.rdial):not(.cdial){display:none}
+#mgo{font-weight:400}
+#mgo[aria-pressed=true]{background:var(--ink)}
+#mgo{width:64px;padding:0;display:flex;align-items:center;justify-content:center}
+#mgo svg{width:22px;height:22px}
+#bpm{width:170px;padding:0 76px 0 50px}
+.mseg{flex:none;gap:4px}
+.mseg button{flex:none;background:var(--paper);padding:0 16px}
+.ts{display:inline-flex;flex-direction:column;align-items:center;font:900 17px/0.95 "Noto Sans TC",sans-serif;pointer-events:none}
+.ts b{font-weight:900}
+.dots{display:flex;gap:12px;flex:1 1 100%;justify-content:center;padding:8px 0 2px}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(59,42,20,.15);transition:transform .08s}
+.dots i.on{background:var(--ink);transform:scale(1.3)}
+.dots i.on:first-child{background:var(--red)}
+@media(max-width:480px){#mgo{flex:1 1 100%}.dots{margin-left:0}}
+@media(max-width:480px){.opts{flex-wrap:wrap;gap:8px}.opt{flex:1 1 40%}.pair{gap:10px}.ctrl{flex-wrap:wrap}#draw{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.pair.flip .card{animation:none}.dial .arc{transition:none}}
+body.micv .wrap{max-width:1120px}
+.pair.one.cbg .card:first-child img{position:relative;z-index:1}
+.pair.one.cbg .corner{top:0;left:0;right:0;bottom:0;justify-content:center;align-items:center;z-index:0}
+.pair.one.cbg .card:first-child{container-type:size}
+.pair.one.cbg #cs{font-size:66cqw;line-height:1;letter-spacing:-.02em;opacity:.14;white-space:nowrap}
+.pair.one.cbg #cs[data-s=Sol]{font-size:58cqw}
+.pair.one.cbg #cs[data-s=Do]{font-size:66cqw}
+.pair.one.cbg #cs[data-s=Re]{font-size:70cqw}
+.pair.one.cbg #cs[data-s=Mi]{font-size:74cqw}
+.pair.one.cbg #cs[data-s=Fa],.pair.one.cbg #cs[data-s=La]{font-size:76cqw}
+.pair.one.cbg #cs[data-s=Si]{font-size:90cqw}
+.pair.one.cbg .cdial{position:absolute;right:18px;bottom:12px}
+.pair.mic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:14px;align-items:stretch}
+.pair.mic .card:first-child{width:auto}
+.pair.mic .tcard{display:contents}
+@media(max-width:760px){.pair.mic{grid-template-columns:minmax(0,1fr) auto auto}.pair.mic .card:first-child{grid-column:1/-1}}
+</style>
+<meta name="theme-color" content="#f6d28f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="視譜練習">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script data-goatcounter="https://davin.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="views tabs" id="tabs" role="group" aria-label="頁面"><button type="button" data-p="sight">視譜練習</button><button type="button" data-p="tuner">收音測試</button></div>
+  <section id="tuner">
+    <h1>收音測試</h1>
+    <div class="tcard quiet" id="tcard">
+      <div class="tsq"><img id="timg" alt="五線譜上最接近的音" hidden><span id="tnone">開始收音後，這裡會顯示這個音在五線譜上的位置</span><div class="tcorner" aria-live="polite"><span id="tabc"></span><span id="tsol">—</span></div></div>
+      <div class="meter" aria-hidden="true"><div class="mscale"><span>偏高</span><span>準</span><span>偏低</span></div><div class="mbar"><i class="mid"></i><b id="mneedle"></b><span id="mcent"></span></div></div>
+      <div class="vol" aria-hidden="true"><span class="vlab">音量</span><div class="vbar"><i id="vfill"></i></div><b id="vdb">—</b></div>
+      <div class="tread" aria-live="polite"><div id="thz">按「開始收音」，對著麥克風唱或彈一個音</div><div id="mtxt"></div></div>
+    </div>
+    <div class="tctrl" id="tctrlx"><button id="tgo" type="button" aria-pressed="false">開始收音</button><label class="per"><span class="box"><span class="pre">A4 =</span><input id="tref" type="number" min="400" max="480" step="1" value="442" inputmode="numeric" aria-label="基準音 A4 的頻率"><span class="unit" aria-hidden="true">Hz</span><span class="stk"><button class="step" id="tfplus" type="button" aria-label="基準音加 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tfminus" type="button" aria-label="基準音減 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label></div>
+    <div class="demo" id="demo"><span>示範 Mi 偏差</span><input type="range" id="dslide" min="-50" max="50" step="1" value="0" aria-label="示範 Mi 的偏差音分"><b id="dval">0</b></div>
+    <div class="demo"><span>示範音量</span><input type="range" id="dvol" min="-60" max="0" step="1" value="-20" aria-label="示範音量（dB）"><b id="dvval">−20</b></div>
+    <p id="tmsg" aria-live="polite"></p>
+  </section>
+  <div class="views" id="views" role="group" aria-label="顯示方式"><button type="button" data-v="normal">普通模式</button><button type="button" data-v="mic">收音模式</button></div>
+  <button class="opt ocs" id="oc" type="button" aria-expanded="false" aria-controls="cstyle"><span>卡片樣式：<b id="clabel"></b></span></button>
+  <div class="views" id="cstyle" role="group" aria-label="單張卡片的唱名顯示方案" hidden><button type="button" data-c="s1">方案一：兩張卡片</button><button type="button" data-c="s2">方案二：唱名在角落</button><button type="button" data-c="s3">方案三：淡字在譜後</button></div>
+  <div class="pair" id="pair">
+    <div class="card"><img id="pic" alt="五線譜上的一個音"><div class="corner"><span id="cs"></span><span class="dial cdial" id="cdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="carc" cx="50" cy="50" r="44"/></svg></span></div><div class="dial pd1" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc2" cx="50" cy="50" r="44"/></svg></div></div>
+    <div class="card">
+      <div id="ans"><div id="name"></div><div id="sub"></div></div>
+      <span class="dial rdial" id="rdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="rarc" cx="50" cy="50" r="44"/></svg></span>
+      <div class="dial" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc" cx="50" cy="50" r="44"/></svg></div>
+    </div>
+  </div>
+  <div class="views tm" id="tseg" role="group" aria-label="練習模式"><button type="button" data-t="delay">延遲模式</button><button type="button" data-t="beat">節拍模式</button></div>
+  <div class="ctrl">
+    <button id="draw" type="button">立即抽選</button>
+    <label class="per"><span class="box"><span class="pre">答案延遲</span><input id="del" type="number" min="0" step="any" value="2.0" inputmode="decimal"><span class="unit" aria-hidden="true">秒</span><span class="stk"><button class="step" id="dplus" type="button" aria-label="延遲增加 0.1 秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="dminus" type="button" aria-label="延遲減少 0.1 秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label>
+    <label class="per"><span class="box"><span class="pre">更新週期</span><input id="per" type="number" min="1" step="1" value="5" inputmode="numeric"><span class="unit" aria-hidden="true">秒</span><span class="stk"><button class="step" id="pplus" type="button" aria-label="增加一秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="pminus" type="button" aria-label="減少一秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label>
+  </div>
+  <div class="metro">
+    
+    <label class="per"><span class="box"><span class="pre">速度</span><input id="bpm" type="number" min="30" max="240" step="1" value="80" inputmode="numeric"><span class="unit" aria-hidden="true">BPM</span><span class="bpop" id="bpop" role="group" aria-label="選擇速度" hidden></span><span class="stk"><button class="step" id="bplus" type="button" aria-label="速度加一"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="bminus" type="button" aria-label="速度減一"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label>
+    <div class="seg mseg" id="bseg"><button type="button" data-b="2" aria-label="2/2 拍"><span class="ts"><b>2</b><b>2</b></span></button><button type="button" data-b="3" aria-label="3/4 拍"><span class="ts"><b>3</b><b>4</b></span></button><button type="button" data-b="4" aria-label="4/4 拍"><span class="ts"><b>4</b><b>4</b></span></button></div>
+    
+    <label class="per"><span class="box"><span class="pre">答案第</span><input id="rbt" type="number" min="1" max="32" step="1" value="4" inputmode="numeric"><span class="unit" aria-hidden="true">拍</span><span class="stk"><button class="step" id="rplus" type="button" aria-label="答案晚一拍出現"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="rminus" type="button" aria-label="答案早一拍出現"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label>
+    <button id="mgo" type="button" aria-pressed="false" aria-label="開始節拍器"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="opts">
+    <button class="opt" id="om" type="button" aria-expanded="false" aria-controls="pm"><span>答案顯示：<b id="mlabel"></b></span></button>
+    <button class="opt" id="or" type="button" aria-expanded="false" aria-controls="pr"><span>抽選範圍：<b id="rshort"></b></span></button>
+    <button class="opt" id="ow" type="button" aria-expanded="false" aria-controls="pw"><span>抽選方式：<b id="wlabel"></b></span></button>
+  </div>
+  <div class="mode" id="pw" hidden><div class="seg" id="wseg">
+    <button type="button" data-w="rand">完全隨機</button><button type="button" data-w="near">上一個音 ±3 個音</button>
+  </div></div>
+  <div class="mode" id="pm" hidden><div class="seg" id="seg">
+    <button type="button" data-m="both">兩者都顯示</button><button type="button" data-m="sol">唱名</button><button type="button" data-m="abc">音名</button>
+  </div></div>
+  <div class="rng" id="pr" hidden>
+    <div class="rhead">抽選範圍：<b id="rcount"></b></div>
+    <div class="strip" id="strip"><img id="simg" src="img/strip.png" alt="從中央 Do 到倍高音 Do 的五線譜">
+      <div class="dim" id="dl"></div><div class="dim" id="dr"></div><div class="sel" id="sel"></div>
+      <div class="hd" id="ha" role="slider" tabindex="0" aria-label="範圍起點" aria-valuemin="0" aria-valuemax="14"></div>
+      <div class="hd" id="hb" role="slider" tabindex="0" aria-label="範圍終點" aria-valuemin="0" aria-valuemax="14"></div>
+    </div>
+    <div class="seg lseg" id="lseg" role="group" aria-label="線或間"><button type="button" data-l="all">全部</button><button type="button" data-l="line">只抽線上的音</button><button type="button" data-l="space">只抽間上的音</button></div>
+    <div class="rtip">拖動紅色把手，或直接點五線譜上的音來調整範圍</div>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=['Do','Re','Mi','Fa','Sol','La','Si'],L='CDEFGAB';
+const notes=Array.from({length:15},(_,i)=>{const k=i%7,o=4+Math.floor(i/7);return{f:`img/${String(i+1).padStart(2,'0')}_${S[k]}_${L[k]}${o}.png`,s:S[k],n:L[k]+o,p:i<7?'':i<14?'高音 ':'倍高音 '}});
+for(const t of notes){const im=new Image();im.src=t.f}
+let mode='both';try{const m=localStorage.getItem('sightMode');if(['both','sol','abc'].includes(m))mode=m}catch(e){}
+const paintM=()=>{for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===mode?'true':'false');$('name').style.display=mode==='abc'?'none':'';$('sub').style.display=mode==='sol'?'none':'';$('ans').classList.toggle('only',mode!=='both');$('mlabel').textContent={both:'兩者',sol:'唱名',abc:'音名'}[mode]};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;paintM();try{localStorage.setItem('sightMode',mode)}catch(e){}});
+paintM();
+let walk='rand';try{const w=localStorage.getItem('sightWalk');if(['rand','near'].includes(w))walk=w}catch(e){}
+const paintW=()=>{for(const b of $('wseg').children)b.setAttribute('aria-pressed',b.dataset.w===walk?'true':'false');$('wlabel').textContent=walk==='near'?'±3 音':'完全隨機'};
+$('wseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;walk=b.dataset.w;paintW();try{localStorage.setItem('sightWalk',walk)}catch(e){}});
+paintW();
+const on=notes.map(()=>true);
+let lp='all';try{const l=localStorage.getItem('sightLine');if(['all','line','space'].includes(l))lp=l}catch(e){}
+let ra=0,rb=14;
+try{const o=JSON.parse(localStorage.getItem('sightRange2'));if(o&&o.a>=0&&o.b<=14&&o.a<=o.b){ra=o.a;rb=o.b}}catch(e){}
+const X=i=>(70+50*i)/840*100;
+const nm=i=>notes[i].p+notes[i].s+' '+notes[i].n;
+const paintR=()=>{on.forEach((_,i)=>on[i]=i>=ra&&i<=rb&&(lp==='all'||(i%2===0)===(lp==='line')));if(!on.some(x=>x))on.forEach((_,i)=>on[i]=i>=ra&&i<=rb);
+  for(const b of $('lseg').children)b.setAttribute('aria-pressed',b.dataset.l===lp?'true':'false');
+  {const s=lp==='line'?'img/strip_line.png':lp==='space'?'img/strip_space.png':'img/strip.png';if($('simg').getAttribute('src')!==s)$('simg').src=s}
+  $('dl').style.left=X(0)+'%';$('dl').style.width=(X(ra)-X(0))+'%';
+  $('dr').style.left=X(rb+1)+'%';$('dr').style.right='0';$('dr').style.display=rb===14?'none':'';
+  $('sel').style.left=X(ra)+'%';$('sel').style.width=(X(rb+1)-X(ra))+'%';
+  $('ha').style.left=X(ra)+'%';$('hb').style.left=X(rb+1)+'%';
+  $('ha').setAttribute('aria-valuenow',ra);$('ha').setAttribute('aria-valuetext',nm(ra));
+  $('hb').setAttribute('aria-valuenow',rb);$('hb').setAttribute('aria-valuetext',nm(rb));
+  $('rcount').textContent=(ra===rb?nm(ra):nm(ra)+' ～ '+nm(rb))+'（'+on.filter(Boolean).length+' 個音）';$('rshort').textContent=(ra===0&&rb===14?'全部':notes[ra].n+'～'+notes[rb].n)+(lp==='line'?'・線上':lp==='space'?'・間上':'')};
+$('lseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lp=b.dataset.l;try{localStorage.setItem('sightLine',lp)}catch(e){}applyR()});
+const applyR=()=>{paintR();try{localStorage.setItem('sightRange2',JSON.stringify({a:ra,b:rb}))}catch(e){}if(typeof cur==='number'&&!on[cur])drawNow()};
+const strip=$('strip');let drag=null,edge=false;
+const colAt=(x,edge)=>{const r=strip.getBoundingClientRect(),u=(x-r.left)/r.width*840;return Math.max(0,Math.min(14,edge?Math.round((u-70)/50)-(edge==='b'?1:0):Math.floor((u-70)/50)))};
+const moveTo=x=>{if(drag==='a')ra=Math.min(colAt(x,edge?'a':0),rb);else rb=Math.max(colAt(x,edge?'b':0),ra);paintR()};
+strip.addEventListener('pointerdown',e=>{e.preventDefault();edge=e.target.classList.contains('hd');if(e.target.id==='ha')drag='a';else if(e.target.id==='hb')drag='b';else{const c=colAt(e.clientX);if(c<ra)drag='a';else if(c>rb)drag='b';else drag=(c-ra<=rb-c)?'a':'b';if(drag==='a')ra=c;else rb=c;paintR()}strip.setPointerCapture(e.pointerId)});
+strip.addEventListener('pointermove',e=>{if(drag)moveTo(e.clientX)});
+const endDrag=()=>{if(drag){drag=null;applyR()}};
+strip.addEventListener('pointerup',endDrag);strip.addEventListener('pointercancel',endDrag);
+for(const [id,k] of [['ha','a'],['hb','b']])$(id).addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'||e.key==='ArrowDown'?-1:e.key==='ArrowRight'||e.key==='ArrowUp'?1:0;if(!d)return;e.preventDefault();if(k==='a')ra=Math.max(0,Math.min(rb,ra+d));else rb=Math.min(14,Math.max(ra,rb+d));applyR()});
+paintR();
+const PANELS=[['om','pm'],['or','pr'],['ow','pw'],['oc','cstyle']];
+for(const [b,pn] of PANELS)$(b).addEventListener('click',()=>{const open=$(pn).hidden;for(const [b2,p2] of PANELS){$(p2).hidden=true;$(b2).setAttribute('aria-expanded','false')}if(open){$(pn).hidden=false;$(b).setAttribute('aria-expanded','true')}});
+const C=2*Math.PI*44,pair=$('pair'),ans=$('ans'),rd=$('rdial'),rarc=$('rarc'),parc=$('parc');
+rarc.style.strokeDasharray=C;parc.style.strokeDasharray=C;
+const carc=$('carc'),cdial=$('cdial'),cs=$('cs'),parc2=$('parc2');carc.style.strokeDasharray=C;parc2.style.strokeDasharray=C;
+let top='normal',sch='s1';try{const v=localStorage.getItem('sightView');if(v==='mic')top='mic';else if(v==='one')sch=localStorage.getItem('sightCStyle')==='bg'?'s3':'s2';const s=localStorage.getItem('sightSch');if(['s1','s2','s3'].includes(s))sch=s;const t=localStorage.getItem('sightTop');if(['normal','mic'].includes(t))top=t}catch(e){}
+let view='two';const calcV=()=>{view=top==='mic'?'mic':sch==='s1'?'two':'one'};calcV();
+const paintV=()=>{calcV();for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===top?'true':'false');{const shown=top==='mic'&&sch==='s1'?'s2':sch;for(const b of $('cstyle').children){b.setAttribute('aria-pressed',b.dataset.c===shown?'true':'false');if(b.dataset.c==='s1')b.hidden=top==='mic'}$('clabel').textContent={s1:'方案一',s2:'方案二',s3:'方案三'}[shown];pair.classList.toggle('cbg',sch==='s3')}pair.classList.toggle('one',view!=='two');pair.classList.toggle('mic',view==='mic');document.body.classList.toggle('micv',view==='mic');placeT()};
+function placeT(){const tc=$('tcard'),tl=$('tctrlx');if(!placeT.a){placeT.a=document.createComment('t');tc.before(placeT.a);placeT.b=document.createComment('c');tl.before(placeT.b)}if(view==='mic'&&!document.body.classList.contains('tuner')){if(tc.dataset.demo){delete tc.dataset.demo;$('timg').hidden=true;$('tnone').hidden=false;$('tnone').textContent='開始收音後，這裡會顯示這個音在五線譜上的位置';$('mneedle').style.top='50%';$('mneedle').classList.remove('ok');$('mcent').textContent='';setDb(-Infinity);tdim(true)}pair.appendChild(tc);pair.after(tl)}else{placeT.a.after(tc);placeT.b.after(tl)}}
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;top=b.dataset.v;if(top!=='mic'&&mic)stopMic();paintV();try{localStorage.setItem('sightTop',top)}catch(e){}});
+paintV();
+$('cstyle').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sch=b.dataset.c;$('cstyle').hidden=true;$('oc').setAttribute('aria-expanded','false');paintV();try{localStorage.setItem('sightSch',sch)}catch(e){}});
+let P=5,D=2;
+try{const s=Math.round(Number(localStorage.getItem('sightPer')));if(s>=1)P=s}catch(e){}
+try{const s=localStorage.getItem('sightDelay');if(s!==null&&Number(s)>=0)D=Math.round(Number(s)*10)/10}catch(e){}
+$('per').value=P;$('del').value=D.toFixed(1);
+let cur=-1,rEnd=0,rDur=1,raf=0,nextAt=0;
+const rstep=()=>{const left=rEnd-Date.now();if(left<=0){rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display='';return}const o=-C*(1-left/rDur);rarc.style.strokeDashoffset=o;carc.style.strokeDashoffset=o;raf=requestAnimationFrame(rstep)};
+const show=()=>{const inR=notes.map((_,k)=>k).filter(k=>on[k]);let pool=inR.filter(k=>k!==cur);if(walk==='near'&&cur>=0&&on[cur]){const nb=pool.filter(k=>Math.abs(k-cur)<=3);if(nb.length)pool=nb}if(!pool.length)pool=inR;const i=pool[Math.floor(Math.random()*pool.length)];cur=i;const t=notes[i];
+  $('pic').src=t.f;$('name').textContent=t.s;cs.textContent=t.s;cs.dataset.s=t.s;$('sub').textContent=t.n;
+  cancelAnimationFrame(raf);
+  if(tmode==='beat'){rd.style.display='none';cdial.style.display='none';ans.style.display=mOn?'none':'';cs.style.display=mOn?'none':''}else if(D>0){rDur=D*1000;rEnd=Date.now()+rDur;ans.style.display='none';rd.style.display='block';cs.style.display='none';cdial.style.display='block';rstep()}else{rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display=''}
+  pair.classList.remove('flip');void pair.offsetWidth;pair.classList.add('flip')};
+const tick=()=>{if(tmode==='beat')return;let left=nextAt-Date.now();const PM=P*1000;if(left<=0){show();nextAt=Date.now()+PM;left=PM}parc.style.strokeDashoffset=-C*(1-left/PM);parc2.style.strokeDashoffset=-C*(1-left/PM)};
+const drawNow=()=>{if(tmode==='beat'&&mOn){gen++;beatI=0;nextT=AC.currentTime+0.05;return}show();nextAt=Date.now()+P*1000;tick()};
+const setP=n=>{const v=Math.max(1,Math.round(Number(n)||5));P=v;$('per').value=v;nextAt=Date.now()+P*1000;tick();try{localStorage.setItem('sightPer',String(v))}catch(e){}};
+const setD=n=>{const v=Math.max(0,Math.round(Number(n)*10)/10);D=isNaN(v)?2:v;$('del').value=D.toFixed(1);try{localStorage.setItem('sightDelay',String(D))}catch(e){}};
+$('draw').addEventListener('click',drawNow);
+$('per').addEventListener('change',e=>setP(e.target.value));
+$('pplus').addEventListener('click',e=>{e.preventDefault();setP(P+1)});
+$('pminus').addEventListener('click',e=>{e.preventDefault();setP(P-1)});
+$('del').addEventListener('change',e=>setD(e.target.value));
+$('dplus').addEventListener('click',e=>{e.preventDefault();setD(D+0.1)});
+$('dminus').addEventListener('click',e=>{e.preventDefault();setD(D-0.1)});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&tmode!=='beat'&&page!=='tuner'&&!['BUTTON','INPUT'].includes(e.target.tagName)){e.preventDefault();drawNow()}});
+let AC=null,mOn=false,bpm=80,beats=4,nextT=0,beatI=0,mTimer=0,gen=0,mpq=1;
+
+const reveal=()=>{ans.style.display='';cs.style.display=''};
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>';
+let rbeat=4;try{const r=Math.round(Number(localStorage.getItem('sightRbeat')));if(r>=1&&r<=32)rbeat=r}catch(e){}
+try{const b=Math.round(Number(localStorage.getItem('sightBpm')));if(b>=30&&b<=240)bpm=b}catch(e){}
+try{const b=Number(localStorage.getItem('sightBeats'));if([2,3,4].includes(b))beats=b}catch(e){}
+const dots=$('dots');
+const paintB=()=>{for(const b of $('bseg').children)b.setAttribute('aria-pressed',Number(b.dataset.b)===beats?'true':'false');dots.innerHTML='<i></i>'.repeat(beats)};
+const lightDot=b=>{if(!mOn)return;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===b))};
+const click=(t,acc)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1600:1000;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(acc?0.9:0.5,t+0.002);g.gain.exponentialRampToValueAtTime(0.0001,t+0.06);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.08)};
+const sched=()=>{while(nextT<AC.currentTime+0.12){const b=beatI%beats;click(nextT,b===0);const k=beatI%(beats*mpq),g=gen;setTimeout(()=>{if(g!==gen)return;lightDot(b);if(tmode==='beat'){if(k===0)show();if(k===Math.min(rbeat,beats*mpq)-1)reveal()}},Math.max(0,(nextT-AC.currentTime)*1000));nextT+=60/bpm;beatI++}};
+const mStop=()=>{mOn=false;gen++;clearInterval(mTimer);if(tmode==='beat')reveal();$('mgo').innerHTML=PLAY;$('mgo').setAttribute('aria-label','開始節拍器');$('mgo').setAttribute('aria-pressed','false');for(const d of dots.children)d.classList.remove('on')};
+const mStart=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){return}mOn=true;gen++;nextT=AC.currentTime+0.05;beatI=0;clearInterval(mTimer);mTimer=setInterval(sched,25);sched();$('mgo').innerHTML=PAUSE;$('mgo').setAttribute('aria-label','暫停節拍器');$('mgo').setAttribute('aria-pressed','true')};
+$('mgo').addEventListener('click',()=>{mOn?mStop():mStart()});
+const setB=n=>{const v=Math.min(240,Math.max(30,Math.round(Number(n)||80)));bpm=v;$('bpm').value=v;try{localStorage.setItem('sightBpm',String(v))}catch(e){}};
+$('bpm').addEventListener('change',e=>setB(e.target.value));
+$('bplus').addEventListener('click',e=>{e.preventDefault();setB(bpm+1)});
+$('bminus').addEventListener('click',e=>{e.preventDefault();setB(bpm-1)});
+$('bseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;beats=Number(b.dataset.b);beatI=0;gen++;setR(rbeat);paintB();try{localStorage.setItem('sightBeats',String(beats))}catch(e){}});
+
+
+
+
+
+function setR(n){const mx=beats*mpq,v=Math.min(mx,Math.max(1,Math.round(Number(n)||mx)));rbeat=v;$('rbt').value=v;$('rbt').max=mx;try{localStorage.setItem('sightRbeat',String(v))}catch(e){}}
+$('rbt').addEventListener('change',e=>setR(e.target.value));
+$('rplus').addEventListener('click',e=>{e.preventDefault();setR(rbeat+1)});
+$('rminus').addEventListener('click',e=>{e.preventDefault();setR(rbeat-1)});
+setR(rbeat);
+let tmode='delay';try{const t=localStorage.getItem('sightTMode');if(['delay','beat'].includes(t))tmode=t}catch(e){}
+const paintT=()=>{for(const b of $('tseg').children)b.setAttribute('aria-pressed',b.dataset.t===tmode?'true':'false');document.body.classList.toggle('beat',tmode==='beat')};
+$('tseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const was=tmode;tmode=b.dataset.t;paintT();try{localStorage.setItem('sightTMode',tmode)}catch(e){}if(was===tmode)return;if(mOn)mStop();if(tmode==='delay')drawNow();else{cancelAnimationFrame(raf);rd.style.display='none';cdial.style.display='none';reveal();mStart()}});
+paintT();
+const bpop=$('bpop');bpop.innerHTML=Array.from({length:9},(_,i)=>'<button type="button" data-v="'+(80+5*i)+'">'+(80+5*i)+'</button>').join('');
+const openB=()=>{let cur=null;for(const b of bpop.children){const on=Number(b.dataset.v)===bpm;b.setAttribute('aria-pressed',on?'true':'false');if(on)cur=b}bpop.hidden=false;bpop.scrollTop=cur?cur.offsetTop-90:0};
+$('bpm').addEventListener('click',openB);
+bpop.addEventListener('mousedown',e=>e.preventDefault());
+bpop.addEventListener('click',e=>{e.preventDefault();const b=e.target.closest('button');if(!b)return;setB(b.dataset.v);bpop.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!bpop.hidden&&!e.target.closest('#bpm')&&!e.target.closest('#bpop'))bpop.hidden=true});
+$('bpm').addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key==='Tab')bpop.hidden=true});
+$('bpm').addEventListener('input',()=>{bpop.hidden=true});
+$('bpm').value=bpm;paintB();
+const S12=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'],L12=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],NI=[0,-1,1,-1,2,3,-1,4,-1,5,-1,6];
+const detect=(buf,sr)=>{const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<0.01)return -1;
+  let r1=0,r2=n-1;const th=0.2;for(let i=0;i<n/2;i++)if(Math.abs(buf[i])<th){r1=i;break}for(let i=1;i<n/2;i++)if(Math.abs(buf[n-i])<th){r2=n-i;break}
+  const b=buf.slice(r1,r2),m=b.length,c=new Float32Array(m);for(let i=0;i<m;i++){let s=0;for(let j=0;j<m-i;j++)s+=b[j]*b[j+i];c[i]=s}
+  let d=0;while(d<m-1&&c[d]>c[d+1])d++;let mx=-1,mp=-1;for(let i=d;i<m;i++)if(c[i]>mx){mx=c[i];mp=i}
+  if(mp<=0||mp>=m-1||mx<c[0]*0.5)return -1;const x1=c[mp-1],x2=c[mp],x3=c[mp+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;const T=a?mp-bb/(2*a):mp;const f=sr/T;return f>50&&f<2000?f:-1};
+const setVol=b=>{let db=-Infinity;if(b){let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];db=20*Math.log10(Math.sqrt(s/b.length)||1e-9)}setDb(db)};
+const setDb=db=>{const p=Math.max(0,Math.min(100,(db+60)/60*100));$('vfill').style.height=p+'%';$('vdb').textContent=db>-90?Math.round(db)+' dB':'—'};
+let mic=null,an=null,tIv=0,tbuf=null,hist=[];
+const tdim=on=>{$('tcard').classList.toggle('quiet',on)};
+const showPitch=(f,extra)=>{const mm=69+12*Math.log2(f/REF),n=Math.round(mm),c=Math.round((mm-n)*100),pc=((n%12)+12)%12,oc=Math.floor(n/12)-1;
+  $('tsol').textContent=S12[pc];$('tabc').textContent=L12[pc]+oc;$('thz').textContent=f.toFixed(1)+' Hz'+(extra||'');
+  $('mneedle').style.top=(50-Math.max(-50,Math.min(50,c)))+'%';$('mneedle').classList.toggle('ok',Math.abs(c)<=5);{const mc=$('mcent');mc.style.top=$('mneedle').style.top;mc.textContent=Math.abs(c)<=5?'':c>0?'+'+c:'−'+(-c);mc.classList.toggle('ok',Math.abs(c)<=5)}
+  $('mtxt').textContent=Math.abs(c)<=5?'音準':c>0?'偏高 '+c+' 音分':'偏低 '+(-c)+' 音分';
+  const k=NI[pc],L1=['C','Cs','D','Ds','E','F','Fs','G','Gs','A','As','B'][pc];let src='';
+  if(n>=60&&n<=84)src=k>=0?notes[(oc-4)*7+k].f:'img/t_'+L1+oc+'.png';else if(n>=36&&n<60)src='img/b_'+L1+oc+'.png';
+  if(src){if($('timg').getAttribute('src')!==src)$('timg').src=src;$('timg').hidden=false;$('tnone').hidden=true}else{$('timg').hidden=true;$('tnone').hidden=false;$('tnone').textContent='超出譜圖範圍（C2～C6）'}
+  tdim(false)};
+const stopMic=()=>{if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;clearInterval(tIv);setVol(null);$('tgo').textContent='開始收音';$('tgo').setAttribute('aria-pressed','false');tdim(true)};
+$('tgo').addEventListener('click',async()=>{if(mic){stopMic();return}if(mOn)mStop();
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
+    mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const src=AC.createMediaStreamSource(mic);an=AC.createAnalyser();an.fftSize=2048;src.connect(an);tbuf=new Float32Array(2048);hist=[];
+    $('tgo').textContent='停止收音';$('tgo').setAttribute('aria-pressed','true');$('tmsg').textContent='';$('thz').textContent='對著麥克風唱或彈一個音';
+    tIv=setInterval(()=>{an.getFloatTimeDomainData(tbuf);setVol(tbuf);const f=detect(tbuf,AC.sampleRate);if(f>0){hist.push(f);if(hist.length>5)hist.shift();const s=[...hist].sort((x,y)=>x-y);showPitch(s[s.length>>1])}else{hist=[];tdim(true)}},70)}
+  catch(err){mic=null;$('tmsg').textContent='這裡沒辦法使用麥克風（網頁環境或瀏覽器不允許）。請用 HTTPS 網址打開這個網頁，並允許使用麥克風。'}});
+$('tin')&&$('tin').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(mic)stopMic();$('tmsg').textContent='分析中…';
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const au=await AC.decodeAudioData(await file.arrayBuffer());const dd=au.getChannelData(0),sr=au.sampleRate,W=2048,H=1024;
+    const total=Math.max(1,Math.floor((dd.length-W)/H)),step=Math.max(1,Math.ceil(total/300)),fs=[];
+    for(let i=0;i*H+W<=dd.length;i+=step){const f=detect(dd.subarray(i*H,i*H+W),sr);if(f>0)fs.push(f)}
+    if(!fs.length){$('tmsg').textContent='這段錄音裡聽不出清楚的音高，靠近一點、只發一個音再錄一次試試。';return}
+    const cnt={};for(const f of fs){const n=Math.round(69+12*Math.log2(f/REF));(cnt[n]=cnt[n]||[]).push(f)}
+    const best=Object.values(cnt).sort((x,y)=>y.length-x.length)[0].sort((x,y)=>x-y);
+    showPitch(best[best.length>>1],'（錄音裡最常出現的音）');$('tmsg').textContent='錄音長 '+au.duration.toFixed(1)+' 秒，其中 '+fs.length+' 段聽得出音高。'}
+  catch(err){$('tmsg').textContent='這個檔案無法讀取，請換一個錄音檔。'}});
+let demoOn=false;
+const demoShow=()=>{if(mic)stopMic();const c=Number($('dslide').value);$('dval').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';showPitch(REF*Math.pow(2,(c/100-5)/12),'（示範）');$('tmsg').textContent='';demoOn=true;$('tcard').dataset.demo='1'};
+$('dslide').addEventListener('input',demoShow);
+$('dvol').addEventListener('input',()=>{if(mic)stopMic();const d=Number($('dvol').value);$('dvval').textContent=d<0?'−'+(-d):'0';setDb(d);$('tcard').dataset.demo='1'});
+let REF=442;try{const r=Math.round(Number(localStorage.getItem('tunerRef')));if(r>=400&&r<=480)REF=r}catch(e){}
+const setRef=n=>{const v=Math.min(480,Math.max(400,Math.round(Number(n)||442)));REF=v;$('tref').value=v;try{localStorage.setItem('tunerRef',String(v))}catch(e){}if(demoOn&&!mic)demoShow()};
+$('tref').value=REF;
+$('tref').addEventListener('change',e=>setRef(e.target.value));
+$('tfplus').addEventListener('click',e=>{e.preventDefault();setRef(REF+1)});
+$('tfminus').addEventListener('click',e=>{e.preventDefault();setRef(REF-1)});
+let page='sight';try{if(localStorage.getItem('sightPage')==='tuner')page='tuner'}catch(e){}
+const paintP=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===page?'true':'false');document.body.classList.toggle('tuner',page==='tuner');placeT()};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;paintP();try{localStorage.setItem('sightPage',page)}catch(e){}if(page==='tuner'){if(mOn)mStop()}else if(mic&&view!=='mic')stopMic()});
+paintP();
+drawNow();setInterval(tick,200);
+}
+</script>
+</body>
+</html>
