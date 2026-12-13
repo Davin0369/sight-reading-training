@@ -228,8 +228,14 @@ body.micv .wrap{max-width:1120px}
 .pair.mic .tcard{display:contents}
 .pair.mic .cmenu{display:none}
 .pair.mic .tcard.grand .tsq{aspect-ratio:480/825}
-.pair.mic .tcard.grand .oarr.up{top:5.3%}
-.pair.mic .tcard.grand .oarr.down{top:91%}
+.pair.mic .tcard.grand .oarr.up{top:1.4%}
+.pair.mic .tcard.grand .oarr.down{top:94.9%}
+.pair.mic .tcard.grand .gs .gt{aspect-ratio:480/420}
+.pair.mic .tcard.grand .gs .gt img{top:-4.76%}
+.pair.mic .tcard.grand .gs .gb{aspect-ratio:480/405}
+.pair.mic .tcard.grand .gs .gb img{top:-12.35%}
+.pair.mic .tcard.grand .gs img.cmid{top:46.61%}
+.pair.mic .tcard.grand .gs img.cmid.sh{top:42.97%}
 .pair.mic>.card:first-child,.pair.mic .tsq{align-self:start}
 @media(max-width:760px){.pair.mic{grid-template-columns:minmax(0,1fr) auto auto}.pair.mic .card:first-child{grid-column:1/-1}}
 
@@ -241,6 +247,28 @@ body.micv .wrap{max-width:1120px}
 .strips{display:flex;flex-direction:column;gap:6px}
 .strip.off{opacity:.35;pointer-events:none}
 .rall{min-height:30px;height:30px;padding:0 12px;margin-left:10px;font-size:14px;font-weight:500;background:rgba(59,42,20,.08);color:var(--ink)}
+.optbar{position:relative;margin-bottom:16px;z-index:30}
+.optbar .opts{margin-top:0}
+.optbar>#cstyle,.optbar>.mode,.optbar>.rng{position:absolute;top:100%;left:0;right:0;margin-top:8px;box-shadow:0 14px 32px rgba(59,42,20,.28)}
+.optbar>#cstyle{width:max-content;max-width:100%;margin:8px auto 0}
+.twhy{flex:1 1 100%;font-size:15px;color:var(--mute);min-height:1.55em}
+.twhy.ok{color:#3d7a3a}
+.twhy.bad{color:var(--red);font-weight:700}
+body:not(.tuner) .twhy,body:not(.tuner) .tivl{display:none}
+#tiv{width:180px;padding:0 56px 0 80px}
+#tthr{width:180px;padding:0 56px 0 80px}
+.tcharts{display:grid;gap:12px;margin-top:12px}
+body.tuner .wrap{max-width:1200px}
+body.tuner .tcard{width:100%;grid-template-columns:minmax(240px,400px) auto auto minmax(0,1fr)}
+body.tuner .tcard>.tsq{align-self:start}
+.tcard>.tcharts{margin-top:0;align-self:start}
+.tcard>.tcharts .tch canvas{height:130px}
+.pair.mic .tcharts{display:none}
+@media(max-width:860px){body.tuner .tcard{grid-template-columns:minmax(0,1fr) auto auto}.tcard>.tcharts{grid-column:1/-1}}
+.tch{background:var(--paper);border-radius:12px;padding:8px 12px 10px}
+.tch .tl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:4px}
+.tch .tl span:first-child{color:var(--ink);font-weight:700}
+.tch canvas{display:block;width:100%;height:150px}
 .ntab button:disabled{opacity:1;color:rgba(59,42,20,.25);background:rgba(59,42,20,.03);cursor:default}
 </style>
 <meta name="theme-color" content="#f6d28f">
@@ -259,22 +287,41 @@ body.micv .wrap{max-width:1120px}
   <section id="tuner">
     <h1>收音測試</h1>
     <div class="tcard quiet" id="tcard">
-      <div class="tsq"><img id="timg" alt="五線譜上最接近的音" hidden><div class="gs" id="gstaff" hidden><div class="gt"><img id="gimgT" alt="高音譜"></div><div class="gb"><img id="gimgB" alt="低音譜"></div><img id="cmid" class="cmid" src="img/c_mid.png" alt="中央 Do" hidden></div><div class="cmenu"><button type="button" class="cbtn" id="clefbtn" aria-expanded="false" aria-controls="clefseg" aria-label="譜表顯示方式"><span id="cleflab"></span></button><div class="views cpop" id="clefseg" hidden role="group" aria-label="譜表顯示方式"><button type="button" data-k="treble">高音譜</button><button type="button" data-k="bass">低音譜</button><button type="button" data-k="both">高＋低</button></div></div><span class="oarr" id="oarr" hidden aria-hidden="true"><svg viewBox="0 0 40 22"><polygon points="20,2.5 37.5,19.5 2.5,19.5"/></svg></span><span id="tnone">開始收音後，這裡會顯示這個音在五線譜上的位置</span><div class="tcorner" aria-live="polite"><span id="tabc"></span><span id="tsol">—</span></div></div>
+      <div class="tsq"><img id="timg" alt="五線譜上最接近的音" hidden><div class="gs" id="gstaff" hidden><div class="gt"><img id="gimgT" alt="高音譜"></div><div class="gb"><img id="gimgB" alt="低音譜"></div><img id="cmid" class="cmid" alt="中央 Do" hidden></div><div class="cmenu"><button type="button" class="cbtn" id="clefbtn" aria-expanded="false" aria-controls="clefseg" aria-label="譜表顯示方式"><span id="cleflab"></span></button><div class="views cpop" id="clefseg" hidden role="group" aria-label="譜表顯示方式"><button type="button" data-k="treble">高音譜</button><button type="button" data-k="bass">低音譜</button><button type="button" data-k="both">高＋低</button></div></div><span class="oarr" id="oarr" hidden aria-hidden="true"><svg viewBox="0 0 40 22"><polygon points="20,2.5 37.5,19.5 2.5,19.5"/></svg></span><span id="tnone">開始收音後，這裡會顯示這個音在五線譜上的位置</span><div class="tcorner" aria-live="polite"><span id="tabc"></span><span id="tsol">—</span></div></div>
       <div class="meter" aria-hidden="true"><div class="mscale"><span>偏高</span><span>準</span><span>偏低</span></div><div class="mbar"><i class="mid"></i><b id="mneedle"></b><span id="mcent"></span></div></div>
       <div class="vol" aria-hidden="true"><span class="vlab">音量</span><div class="vbar"><i id="vfill"></i></div><b id="vdb">—</b></div>
+      <div class="tcharts"><div class="tch"><div class="tl"><span>音高</span><span>最近 8 秒・每個點是一次偵測（綠：差 5 音分內）</span></div><canvas id="chP" aria-label="最近 8 秒偵測到的音高圖"></canvas></div><div class="tch"><div class="tl"><span>音量（dB）</span><span>紅色虛線是音量門檻</span></div><canvas id="chD" aria-label="最近 8 秒的音量圖"></canvas></div><div class="tch"><div class="tl"><span>頻譜（這一瞬間）</span><span>橫軸是頻率，縱軸是各頻率的強度；直線是偵測到的音</span></div><canvas id="chS" aria-label="當下各頻率強度的折線圖"></canvas></div></div>
       <div class="tread" aria-live="polite"><div id="thz">按「開始收音」，對著麥克風唱或彈一個音</div><div id="mtxt"></div></div>
     </div>
-    <div class="tctrl" id="tctrlx"><button id="tgo" type="button" aria-pressed="false">開始收音</button><label class="per"><span class="box"><span class="pre">A4 =</span><input id="tref" type="number" min="400" max="480" step="1" value="442" inputmode="numeric" aria-label="基準音 A4 的頻率"><span class="unit" aria-hidden="true">Hz</span><span class="stk"><button class="step" id="tfplus" type="button" aria-label="基準音加 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tfminus" type="button" aria-label="基準音減 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label></div>
-    <div class="demo"><div class="seg nseg ntab" id="nseg" role="group" aria-label="指定示範的音"></div></div>
+    <div class="tctrl" id="tctrlx"><button id="tgo" type="button" aria-pressed="false">開始收音</button><label class="per"><span class="box"><span class="pre">A4 =</span><input id="tref" type="number" min="400" max="480" step="1" value="442" inputmode="numeric" aria-label="基準音 A4 的頻率"><span class="unit" aria-hidden="true">Hz</span><span class="stk"><button class="step" id="tfplus" type="button" aria-label="基準音加 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tfminus" type="button" aria-label="基準音減 1 Hz"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label><label class="per tivl"><span class="box"><span class="pre">偵測間隔</span><input id="tiv" type="number" min="20" max="200" step="10" value="70" inputmode="numeric" aria-label="偵測間隔（毫秒）"><span class="unit" aria-hidden="true">ms</span><span class="stk"><button class="step" id="tivp" type="button" aria-label="間隔加 10 毫秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tivm" type="button" aria-label="間隔減 10 毫秒"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label><label class="per tivl"><span class="box"><span class="pre">音量門檻</span><input id="tthr" type="number" min="-70" max="-20" step="1" value="-40" inputmode="numeric" aria-label="音量門檻（dB）"><span class="unit" aria-hidden="true">dB</span><span class="stk"><button class="step" id="tthp" type="button" aria-label="門檻提高 1 dB"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button><button class="step" id="tthm" type="button" aria-label="門檻降低 1 dB"><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,4 6,8 10,4"/></svg></button></span></span></label><span class="twhy" id="twhy"></span></div>
     <div class="demo" id="demo"><span>示範偏差</span><input type="range" id="dslide" min="-50" max="50" step="1" value="0" aria-label="示範音的偏差音分"><b id="dval">0</b></div>
     <div class="demo"><span>示範音量</span><input type="range" id="dvol" min="-60" max="0" step="1" value="-20" aria-label="示範音量（dB）"><b id="dvval">−20</b></div>
+    <div class="demo"><div class="seg nseg ntab" id="nseg" role="group" aria-label="指定示範的音"></div></div>
     <p id="tmsg" aria-live="polite"></p>
   </section>
   <div class="views" id="views" role="group" aria-label="顯示方式"><button type="button" data-v="normal">普通模式</button><button type="button" data-v="mic">收音模式</button></div>
-  <button class="opt ocs" id="oc" type="button" aria-expanded="false" aria-controls="cstyle"><span>卡片樣式：<b id="clabel"></b></span></button>
+  <div class="optbar">
+  <div class="opts">
+    <button class="opt" id="oc" type="button" aria-expanded="false" aria-controls="cstyle"><span>卡片樣式<b id="clabel" hidden></b></span></button>
+    <button class="opt" id="om" type="button" aria-expanded="false" aria-controls="pm"><span>答案顯示<b id="mlabel" hidden></b></span></button>
+    <button class="opt" id="or" type="button" aria-expanded="false" aria-controls="pr"><span>抽選範圍<b id="rshort" hidden></b></span></button>
+    <button class="opt" id="ok" type="button" aria-expanded="false" aria-controls="pk"><span>譜表顯示<b id="klabel" hidden></b></span></button>
+  </div>
   <div class="views" id="cstyle" role="group" aria-label="單張卡片的唱名顯示方案" hidden><button type="button" data-c="s1">方案一：兩張卡片</button><button type="button" data-c="s2">方案二：唱名在角落</button><button type="button" data-c="s3">方案三：淡字在譜後</button></div>
+  <div class="mode" id="pk" hidden><div class="seg" id="kseg">
+    <button type="button" data-k="t">高音譜</button><button type="button" data-k="b">低音譜</button><button type="button" data-k="g">高＋低</button>
+  </div></div>
+  <div class="mode" id="pm" hidden><div class="seg" id="seg">
+    <button type="button" data-m="both">兩者都顯示</button><button type="button" data-m="sol">唱名</button><button type="button" data-m="abc">音名</button>
+  </div></div>
+  <div class="rng" id="pr" hidden>
+    <div class="rhead">抽選範圍：<b id="rcount"></b></div>
+    <div class="strips" id="strips"></div>
+    <div class="rtip">拖動紅色把手，或直接點五線譜上的音來調整範圍；灰色的那行不在目前的譜表裡</div>
+  </div>
+  </div>
   <div class="pair" id="pair">
-    <div class="card"><img id="pic" alt="五線譜上的一個音"><div class="gs" id="pgs" hidden><div class="gt"><img id="pT" alt="高音譜"></div><div class="gb"><img id="pB" alt="低音譜"></div><img id="pmid" class="cmid" src="img/c_mid.png" alt="中央 Do" hidden></div><div class="corner"><span id="cs"></span><span class="dial cdial" id="cdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="carc" cx="50" cy="50" r="44"/></svg></span></div><div class="dial pd1" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc2" cx="50" cy="50" r="44"/></svg></div></div>
+    <div class="card"><img id="pic" alt="五線譜上的一個音"><div class="gs" id="pgs" hidden><div class="gt"><img id="pT" alt="高音譜"></div><div class="gb"><img id="pB" alt="低音譜"></div><img id="pmid" class="cmid" alt="中央 Do" hidden></div><div class="corner"><span id="cs"></span><span class="dial cdial" id="cdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="carc" cx="50" cy="50" r="44"/></svg></span></div><div class="dial pd1" title="距離下次更新"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="parc2" cx="50" cy="50" r="44"/></svg></div></div>
     <div class="card">
       <div id="ans"><div id="name"></div><div id="sub"></div></div>
       <span class="dial rdial" id="rdial" style="display:none" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="44"/><circle class="arc" id="rarc" cx="50" cy="50" r="44"/></svg></span>
@@ -296,29 +343,27 @@ body.micv .wrap{max-width:1120px}
     <button id="mgo" type="button" aria-pressed="false" aria-label="開始節拍器"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5l11 6.5-11 6.5z" fill="currentColor"/></svg></button>
     <div class="dots" id="dots" aria-hidden="true"></div>
   </div>
-  <div class="opts">
-    <button class="opt" id="om" type="button" aria-expanded="false" aria-controls="pm"><span>答案顯示<b id="mlabel" hidden></b></span></button>
-    <button class="opt" id="or" type="button" aria-expanded="false" aria-controls="pr"><span>抽選範圍<b id="rshort" hidden></b></span></button>
-    <button class="opt" id="ok" type="button" aria-expanded="false" aria-controls="pk"><span>譜表顯示<b id="klabel" hidden></b></span></button>
-  </div>
-  <div class="mode" id="pk" hidden><div class="seg" id="kseg">
-    <button type="button" data-k="t">高音譜</button><button type="button" data-k="b">低音譜</button><button type="button" data-k="g">高＋低</button>
-  </div></div>
-  <div class="mode" id="pm" hidden><div class="seg" id="seg">
-    <button type="button" data-m="both">兩者都顯示</button><button type="button" data-m="sol">唱名</button><button type="button" data-m="abc">音名</button>
-  </div></div>
-  <div class="rng" id="pr" hidden>
-    <div class="rhead">抽選範圍：<b id="rcount"></b></div>
-    <div class="strips" id="strips"></div>
-    <div class="rtip">拖動紅色把手，或直接點五線譜上的音來調整範圍；灰色的那行不在目前的譜表裡</div>
-  </div>
 </div>
 <script>
-{
+const PN=['staff','clef_treble','clef_bass','note','ledger','sharp','flat'],PI={};
+const PARTS=Promise.all(PN.map(n=>new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>r();PI[n]=im;im.src='img/parts/'+n+'.png'})));
+const GC={},DIA={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+const comp=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);f(g);return c.toDataURL('image/png')};
+const noteY=(cl,dia)=>240-(dia-(cl==='t'?34:22))*20;
+const drawNote=(g,dx,y,acc,onlyLedger)=>{for(let ly=360;ly<=y;ly+=40)g.drawImage(PI.ledger,dx,ly-240);for(let ly=120;ly>=y;ly-=40)g.drawImage(PI.ledger,dx,ly-240);if(onlyLedger)return;g.drawImage(PI.note,dx,y-240);if(acc)g.drawImage(PI[acc==='s'?'sharp':'flat'],dx,y-240)};
+window.__G=n=>G('img/'+n+'.png');
+const G=p=>{if(GC[p])return GC[p];const m=p.match(/([^/]+)\.png$/)[1];let u;
+  if(m==='c_mid'||m==='c_mid_s'){const s=m==='c_mid_s',x0=s?222:262,y0=s?180:210;u=comp(s?138:98,s?120:70,g=>{g.translate(-x0,-y0);g.drawImage(PI.ledger,0,0);drawNote(g,0,240,s?'s':'')})}
+  else if(m.startsWith('strip3')){const cl=m==='strip3_b'?'b':'t';u=comp(1880,480,g=>{g.drawImage(PI.staff,200,0,1,480,12,0,1855,480);g.drawImage(PI[cl==='t'?'clef_treble':'clef_bass'],cl==='t'?-36:-32,0);for(let i=0;i<17;i++)drawNote(g,-120+100*i,400-20*i,'')})}
+  else{let cl='t',dia=null,acc='',arr='';const n=m.match(/^\d\d_\w+_([A-G])(\d)$/);
+    if(n)dia=+n[2]*7+DIA[n[1]];else{const q=m.match(/^([tb])_(.+)$/);cl=q[1];const r=q[2];if(r==='up'||r==='down')arr=r;else if(r!=='blank'){const z=r.match(/^([A-G])([sb]?)(\d)$/);dia=+z[3]*7+DIA[z[1]];acc=z[2]}}
+    u=comp(480,480,g=>{g.drawImage(PI.staff,0,0);g.drawImage(PI[cl==='t'?'clef_treble':'clef_bass'],0,0);if(arr)drawNote(g,0,arr==='up'?80:400,'',true);if(dia!=null)drawNote(g,0,noteY(cl,dia),acc)})}
+  return GC[p]=u};
+PARTS.then(()=>{
 const $=id=>document.getElementById(id);
 const S=['Do','Re','Mi','Fa','Sol','La','Si'],L='CDEFGAB';
 const PRE=['倍低音 ','低音 ','','高音 ','倍高音 '];
-const notes=Array.from({length:29},(_,d)=>{const k=d%7,o=2+Math.floor(d/7);return{d,s:S[k],n:L[k]+o,p:PRE[o-2],tf:d>=14?`img/${String(d-13).padStart(2,'0')}_${S[k]}_${L[k]}${o}.png`:d>=12?`img/t_${L[k]}${o}.png`:null,bf:d<=16?`img/b_${L[k]}${o}.png`:null}});
+const notes=Array.from({length:29},(_,d)=>{const k=d%7,o=2+Math.floor(d/7);return{d,s:S[k],n:L[k]+o,p:PRE[o-2],tf:d>=14?G(`img/${String(d-13).padStart(2,'0')}_${S[k]}_${L[k]}${o}.png`):d>=12?G(`img/t_${L[k]}${o}.png`):null,bf:d<=16?G(`img/b_${L[k]}${o}.png`):null}});
 for(const t of notes)for(const f of [t.tf,t.bf])if(f){const im=new Image();im.src=f}
 let K='t';try{const k=localStorage.getItem('sightClef');if(['t','b','g'].includes(k))K=k}catch(e){}
 const nd=(k,i)=>k==='t'?12+i:i;const NMX=16;
@@ -341,7 +386,7 @@ const nm=(k,i)=>{const t=notes[nd(k,i)];return t.p+t.s+' '+t.n};
 const rshortOf=k=>{const r=R[k];return r.a===0&&r.b===NMX?'全部':notes[nd(k,r.a)].n+'～'+notes[nd(k,r.b)].n};
 const rtext=k=>{const r=R[k];return r.a===r.b?nm(k,r.a):nm(k,r.a)+' ～ '+nm(k,r.b)};
 const SE={};
-for(const k of ['t','b']){const el=document.createElement('div');el.className='strip';el.innerHTML='<img src="img/strip3'+(k==='b'?'_b':'')+'.png" alt="'+(k==='b'?'從倍低音 Do 到上加二線 Mi 的低音譜':'從下加二線 La 到倍高音 Do 的高音譜')+'"><div class="dim dl"></div><div class="dim dr"></div><div class="sel"></div><div class="hd ha" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍起點" aria-valuemin="0" aria-valuemax="16"></div><div class="hd hb" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍終點" aria-valuemin="0" aria-valuemax="16"></div>';
+for(const k of ['t','b']){const el=document.createElement('div');el.className='strip';el.innerHTML='<img src="'+G('img/strip3'+(k==='b'?'_b':'')+'.png')+'" alt="'+(k==='b'?'從倍低音 Do 到上加二線 Mi 的低音譜':'從下加二線 La 到倍高音 Do 的高音譜')+'"><div class="dim dl"></div><div class="dim dr"></div><div class="sel"></div><div class="hd ha" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍起點" aria-valuemin="0" aria-valuemax="16"></div><div class="hd hb" role="slider" tabindex="0" aria-label="'+(k==='b'?'低音譜':'高音譜')+'範圍終點" aria-valuemin="0" aria-valuemax="16"></div>';
   $('strips').appendChild(el);SE[k]=el;
   const q=c=>el.querySelector('.'+c);let drag=null,edge=false;
   const colAt=(x,ed)=>{const r=el.getBoundingClientRect(),u=(x-r.left)/r.width*940;return Math.max(0,Math.min(NMX,ed?Math.round((u-70)/50)-(ed==='b'?1:0):Math.floor((u-70)/50)))};
@@ -389,7 +434,7 @@ $('per').value=P;$('del').value=D.toFixed(1);
 let cur=-1,rEnd=0,rDur=1,raf=0,nextAt=0;
 const rstep=()=>{const left=rEnd-Date.now();if(left<=0){rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display='';return}const o=-C*(1-left/rDur);rarc.style.strokeDashoffset=o;carc.style.strokeDashoffset=o;raf=requestAnimationFrame(rstep)};
 const show=()=>{if(!on.length)return;const cd=typeof cur==='string'?Number(cur.slice(1)):null;let pool=on.filter(x=>Number(x.slice(1))!==cd);if(!pool.length)pool=on;const key=pool[Math.floor(Math.random()*pool.length)];cur=key;const kk=key[0],d=Number(key.slice(1)),t=notes[d];
-  if(K==='g'){$('pmid').hidden=d!==14;$('pT').src=kk==='t'&&d!==14?t.tf:'img/t_blank.png';$('pB').src=kk==='b'&&d!==14?t.bf:'img/b_blank.png'}else $('pic').src=kk==='t'?t.tf:t.bf;
+  if(K==='g'){$('pmid').hidden=d!==14;$('pT').src=kk==='t'&&d!==14?t.tf:G('img/t_blank.png');$('pB').src=kk==='b'&&d!==14?t.bf:G('img/b_blank.png')}else $('pic').src=kk==='t'?t.tf:t.bf;
   $('name').textContent=t.s;lastT=t;setCs();$('sub').textContent=t.n;
   cancelAnimationFrame(raf);
   if(tmode==='beat'){rd.style.display='none';cdial.style.display='none';ans.style.display=mOn?'none':'';cs.style.display=mOn?'none':''}else if(D>0){rDur=D*1000;rEnd=Date.now()+rDur;ans.style.display='none';rd.style.display='block';cs.style.display='none';cdial.style.display='block';rstep()}else{rd.style.display='none';ans.style.display='';cdial.style.display='none';cs.style.display=''}
@@ -450,12 +495,13 @@ $('bpm').addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.
 $('bpm').addEventListener('input',()=>{bpop.hidden=true});
 $('bpm').value=bpm;paintB();
 const S12=['Do','Do♯','Re','Re♯','Mi','Fa','Fa♯','Sol','Sol♯','La','La♯','Si'],L12=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],NI=[0,-1,1,-1,2,3,-1,4,-1,5,-1,6];
-const detect=(buf,sr)=>{const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<0.01)return -1;
+let whyD='';
+const detect=(buf,sr)=>{const n=buf.length;let rms=0;for(let i=0;i<n;i++)rms+=buf[i]*buf[i];rms=Math.sqrt(rms/n);if(rms<Math.pow(10,THR/20)){whyD='quiet';return -1}
   let r1=0,r2=n-1;const th=0.2;for(let i=0;i<n/2;i++)if(Math.abs(buf[i])<th){r1=i;break}for(let i=1;i<n/2;i++)if(Math.abs(buf[n-i])<th){r2=n-i;break}
   const b=buf.slice(r1,r2),m=b.length,c=new Float32Array(m);for(let i=0;i<m;i++){let s=0;for(let j=0;j<m-i;j++)s+=b[j]*b[j+i];c[i]=s}
   let d=0;while(d<m-1&&c[d]>c[d+1])d++;let mx=-1,mp=-1;for(let i=d;i<m;i++)if(c[i]>mx){mx=c[i];mp=i}
-  if(mp<=0||mp>=m-1||mx<c[0]*0.5)return -1;const x1=c[mp-1],x2=c[mp],x3=c[mp+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;const T=a?mp-bb/(2*a):mp;const f=sr/T;return f>50&&f<2000?f:-1};
-const setVol=b=>{let db=-Infinity;if(b){let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];db=20*Math.log10(Math.sqrt(s/b.length)||1e-9)}setDb(db)};
+  if(mp<=0||mp>=m-1||mx<c[0]*0.5){whyD='unclear';return -1}const x1=c[mp-1],x2=c[mp],x3=c[mp+1],a=(x1+x3-2*x2)/2,bb=(x3-x1)/2;const T=a?mp-bb/(2*a):mp;const f=sr/T;if(f>50&&f<2000)return f;whyD='range';return -1};
+const setVol=b=>{let db=-Infinity;if(b){let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];db=20*Math.log10(Math.sqrt(s/b.length)||1e-9)}setDb(db);return db};
 const setDb=db=>{const p=Math.max(0,Math.min(100,(db+60)/60*100));$('vfill').style.height=p+'%';$('vdb').textContent=db>-90?Math.round(db)+' dB':'—'};
 let clef='both',lastP=null;try{const c=localStorage.getItem('tunerClef');if(['both','treble','bass'].includes(c))clef=c}catch(e){}
 const closeClef=()=>{$('clefseg').hidden=true;$('clefbtn').setAttribute('aria-expanded','false')};
@@ -467,32 +513,70 @@ paintClef();
 window.syncClef=()=>{let want;if(document.body.classList.contains('micv'))want={t:'treble',b:'bass',g:'both'}[K];else{want='both';try{const c=localStorage.getItem('tunerClef');if(['both','treble','bass'].includes(c))want=c}catch(e){}}
   if(want===clef)return;clef=want;paintClef();try{if(lastP)showPitch(lastP[0],lastP[1]);else blankStaff()}catch(e){}};
 let mic=null,an=null,tIv=0,tbuf=null,hist=[];
+let tLoop=null,TIV=70;try{const v=Math.round(Number(localStorage.getItem('tunerIv')));if(v>=20&&v<=200)TIV=v}catch(e){}
+const setTiv=n=>{const v=Math.min(200,Math.max(20,Math.round(Number(n)||70)));TIV=v;$('tiv').value=v;try{localStorage.setItem('tunerIv',String(v))}catch(e){}if(mic&&tLoop){clearInterval(tIv);tIv=setInterval(tLoop,TIV)}};
+$('tiv').value=TIV;$('tiv').addEventListener('change',e=>setTiv(e.target.value));$('tivp').addEventListener('click',e=>{e.preventDefault();setTiv(TIV+10)});$('tivm').addEventListener('click',e=>{e.preventDefault();setTiv(TIV-10)});
+let THR=-40;try{const v=Math.round(Number(localStorage.getItem('tunerThr')));if(v>=-70&&v<=-20)THR=v}catch(e){}
+const setThr=n=>{const v=Math.min(-20,Math.max(-70,Math.round(Number(n)||-40)));THR=v;$('tthr').value=v;try{localStorage.setItem('tunerThr',String(v))}catch(e){}drawCh()};
+$('tthr').value=THR;$('tthr').addEventListener('change',e=>setThr(e.target.value));$('tthp').addEventListener('click',e=>{e.preventDefault();setThr(THR+1)});$('tthm').addEventListener('click',e=>{e.preventDefault();setThr(THR-1)});
+let fbuf=null,lastSpec=null;
+const drawSpec=()=>{const cv=$('chS');if(!cv)return;const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,L=48,R=8,T=8,B=22,FL=50,FH=4000;g.clearRect(0,0,w,h);g.font='12px "Noto Sans TC",sans-serif';g.textBaseline='middle';
+  const X=f=>L+(w-L-R)*Math.log(f/FL)/Math.log(FH/FL),Y=v=>T+(h-T-B)*(1-(Math.max(-110,Math.min(-10,v))+110)/100);g.lineWidth=1;
+  for(let v=-100;v<=-20;v+=20){g.strokeStyle='rgba(59,42,20,.12)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke();g.fillStyle='#8a6f45';g.textAlign='left';g.fillText(fmn(v),6,Y(v))}
+  g.textAlign='center';for(let m=36;m<=96;m+=12){const x=X(REF*Math.pow(2,(m-69)/12));g.strokeStyle='rgba(59,42,20,.18)';g.beginPath();g.moveTo(x,T);g.lineTo(x,h-B);g.stroke()}
+  g.fillStyle='#3b2a14';for(let o=1;o<=7;o++){const a=Math.max(L,X(REF*Math.pow(2,(12*(o+1)-69)/12))),b=Math.min(w-R,X(REF*Math.pow(2,(12*(o+2)-69)/12)));if(b-a>14)g.fillText(String(o),(a+b)/2,h-B+12)}
+  g.strokeStyle='#b5532a';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(L,Y(THR));g.lineTo(w-R,Y(THR));g.stroke();g.setLineDash([]);g.fillStyle='#b5532a';g.textAlign='right';g.fillText('門檻 '+fmn(THR),w-R-2,Y(THR)-9);g.textAlign='center';g.lineWidth=1;
+  if(!lastSpec){g.fillStyle='#8a6f45';g.fillText('開始收音後顯示',(L+w)/2,(h-B)/2);g.textAlign='left';return}
+  const {d,sr,n,f0}=lastSpec;g.save();g.beginPath();g.rect(L,T,w-L-R,h-T-B);g.clip();g.strokeStyle='#3b2a14';g.lineWidth=1.6;g.beginPath();let st=false;for(let i=1;i<d.length;i++){const fr=i*sr/n;if(fr<FL*0.9)continue;if(fr>FH*1.1)break;const x=X(fr),y=Y(d[i]);st?g.lineTo(x,y):(g.moveTo(x,y),st=true)}g.stroke();
+  if(f0>0){const mm=69+12*Math.log2(f0/REF),nn=Math.round(mm),ok=Math.abs(mm-nn)*100<=5,x=X(f0);g.strokeStyle=ok?'#3d7a3a':'#b5532a';g.lineWidth=2;g.beginPath();g.moveTo(x,T);g.lineTo(x,h-B);g.stroke();g.fillStyle=g.strokeStyle;g.textAlign=x>w-90?'right':'left';g.fillText(L12[((nn%12)+12)%12]+(Math.floor(nn/12)-1)+' '+f0.toFixed(1)+' Hz'+(lastSpec.demo?'（示範）':''),x+(x>w-90?-6:6),T+10)}
+  g.restore();g.textAlign='left'};
+const TW=8000,tdat=[],fmn=v=>String(v).replace('-','−');
+const drawCh=()=>{drawSpec();const now=performance.now();while(tdat.length&&now-tdat[0].t>TW)tdat.shift();
+  for(const [id,kind] of [['chP','p'],['chD','d']]){const cv=$(id);if(!cv)continue;const r=cv.getBoundingClientRect();if(!r.width)continue;const dpr=window.devicePixelRatio||1,W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height,L=48,R=6,T=8,B=8;g.clearRect(0,0,w,h);g.font='12px "Noto Sans TC",sans-serif';g.textBaseline='middle';
+    const X=t=>L+(w-L-R)*(1-(now-t)/TW);let lo,hi;
+    if(kind==='p'){const ms=tdat.filter(s=>s.m!=null).map(s=>s.m);lo=ms.length?Math.floor(Math.min(...ms))-2:57;hi=ms.length?Math.ceil(Math.max(...ms))+2:72;if(hi-lo<12){const c=(hi+lo)/2;lo=Math.floor(c-6);hi=lo+12}}else{lo=-80;hi=0}
+    const Y=v=>T+(h-T-B)*(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo));g.lineWidth=1;
+    if(kind==='p'){for(let m=Math.ceil(lo);m<=hi;m++){const pc=((m%12)+12)%12;if(L12[pc].length>1)continue;g.strokeStyle=pc===0?'rgba(59,42,20,.35)':'rgba(59,42,20,.1)';g.beginPath();g.moveTo(L,Y(m));g.lineTo(w-R,Y(m));g.stroke();if((hi-lo<=24&&pc!==5&&pc!==11)||pc===0){g.fillStyle=pc===0?'#3b2a14':'#8a6f45';g.fillText(L12[pc]+(Math.floor(m/12)-1),6,Y(m))}}}
+    else{for(let v=-80;v<=0;v+=20){g.strokeStyle='rgba(59,42,20,.12)';g.beginPath();g.moveTo(L,Y(v));g.lineTo(w-R,Y(v));g.stroke();g.fillStyle='#8a6f45';g.fillText(fmn(v),6,Y(v))}
+      g.strokeStyle='#b5532a';g.lineWidth=1.5;g.setLineDash([5,4]);g.beginPath();g.moveTo(L,Y(THR));g.lineTo(w-R,Y(THR));g.stroke();g.setLineDash([]);g.fillStyle='#b5532a';g.textAlign='right';g.fillText('門檻 '+fmn(THR),w-R-2,Y(THR)-9);g.textAlign='left'}
+    if(!tdat.length){g.fillStyle='#8a6f45';g.textAlign='center';g.fillText('開始收音後顯示',(L+w)/2,h/2);g.textAlign='left';continue}
+    if(kind==='d'){g.strokeStyle='#3b2a14';g.lineWidth=2;g.beginPath();tdat.forEach((s,i)=>{const x=X(s.t),y=Y(s.db>-90?s.db:-80);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+    else{g.strokeStyle='rgba(59,42,20,.45)';g.lineWidth=1.5;let pr=null;for(const s of tdat){if(s.m==null){pr=null;continue}if(pr){g.beginPath();g.moveTo(X(pr.t),Y(pr.m));g.lineTo(X(s.t),Y(s.m));g.stroke()}pr=s}
+      for(const s of tdat){if(s.m==null)continue;const c=Math.abs((s.m-Math.round(s.m))*100);g.fillStyle=c<=5?'#3d7a3a':'#b5532a';g.beginPath();g.arc(X(s.t),Y(s.m),3,0,7);g.fill()}}}};
+window.addEventListener('resize',drawCh);
+let wRun=0,wHold=0;const setWhy=(t,c,h)=>{const now=Date.now();if(c!=='ok'&&now<wHold)return;const e=$('twhy');e.textContent=t;e.className='twhy'+(c?' '+c:'');wHold=h?now+h:0};
 const tdim=on=>{$('tcard').classList.toggle('quiet',on)};
 const showPitch=(f,extra)=>{const mm=69+12*Math.log2(f/REF),n=Math.round(mm),c=Math.round((mm-n)*100),pc=((n%12)+12)%12,oc=Math.floor(n/12)-1;
   $('tsol').textContent=S12[pc];$('tabc').textContent=L12[pc]+oc;$('thz').textContent=f.toFixed(1)+' Hz'+(extra||'');
   $('mneedle').style.top=(50-Math.max(-50,Math.min(50,c)))+'%';$('mneedle').classList.toggle('ok',Math.abs(c)<=5);{const mc=$('mcent');mc.style.top=$('mneedle').style.top;mc.textContent=Math.abs(c)<=5?'':c>0?'+'+c:'−'+(-c);mc.classList.toggle('ok',Math.abs(c)<=5)}
   $('mtxt').textContent=Math.abs(c)<=5?'音準':c>0?'偏高 '+c+' 音分':'偏低 '+(-c)+' 音分';
   const k=NI[pc],L1=['C','Cs','D','Ds','E','F','Fs','G','Gs','A','As','B'][pc];let src='';
-  const tsrc=n>=60&&n<=84?(k>=0?notes[(oc-4)*7+k].f:'img/t_'+L1+oc+'.png'):n>=57&&n<60?'img/t_'+L1+oc+'.png':'',bsrc=n>=36&&n<=64?'img/b_'+L1+oc+'.png':'';
+  const tsrc=n>=60&&n<=84?(k>=0?notes[(oc-2)*7+k].tf:G('img/t_'+L1+oc+'.png')):n>=57&&n<60?G('img/t_'+L1+oc+'.png'):'',bsrc=n>=36&&n<=64?G('img/b_'+L1+oc+'.png'):'';
   lastP=[f,extra];
-  if(clef==='both'){if(n===60||n===61){setStaff('both','img/t_blank.png','img/b_blank.png');const cm=$('cmid');cm.src=n===61?'img/c_mid_s.png':'img/c_mid.png';cm.classList.toggle('sh',n===61);cm.hidden=false}else if(n>=60&&n<=84)setStaff('both',tsrc,'img/b_blank.png');else if(n>=36&&n<60)setStaff('both','img/t_blank.png',bsrc);else blankStaff()}
+  if(clef==='both'){if(n===60||n===61){setStaff('both',G('img/t_blank.png'),G('img/b_blank.png'));const cm=$('cmid');cm.src=n===61?G('img/c_mid_s.png'):G('img/c_mid.png');cm.classList.toggle('sh',n===61);cm.hidden=false}else if(n>=60&&n<=84)setStaff('both',tsrc,G('img/b_blank.png'));else if(n>=36&&n<60)setStaff('both',G('img/t_blank.png'),bsrc);else blankStaff()}
   else if(clef==='treble'){if(tsrc)setStaff('one',tsrc);else blankStaff()}
   else{if(bsrc)setStaff('one',bsrc);else blankStaff()}
   {const lo=clef==='treble'?57:36,hi=clef==='bass'?64:84;setArrow(n>hi?'up':n<lo?'down':'')}
   tdim(false)};
 const setStaff=(m,a,b,msg)=>{$('cmid').hidden=true;const one=$('timg'),gs=$('gstaff');one.hidden=m!=='one';gs.hidden=m!=='both';$('tnone').hidden=!!m;if(m==='one'&&one.getAttribute('src')!==a)one.src=a;if(m==='both'){if($('gimgT').getAttribute('src')!==a)$('gimgT').src=a;if($('gimgB').getAttribute('src')!==b)$('gimgB').src=b}if(!m&&msg)$('tnone').textContent=msg};
-const blankStaff=()=>{if(clef==='both')setStaff('both','img/t_blank.png','img/b_blank.png');else setStaff('one',clef==='treble'?'img/t_blank.png':'img/b_blank.png')};
-const setArrow=d=>{const a=$('oarr');a.className='oarr'+(d?' '+d:'');a.hidden=!d;if(d){const f=d==='down'?'down':'up';if(clef==='both')$(f==='down'?'gimgB':'gimgT').src='img/'+(f==='down'?'b':'t')+'_'+f+'.png';else $('timg').src='img/'+(clef==='treble'?'t':'b')+'_'+f+'.png'}};
+const blankStaff=()=>{if(clef==='both')setStaff('both',G('img/t_blank.png'),G('img/b_blank.png'));else setStaff('one',clef==='treble'?G('img/t_blank.png'):G('img/b_blank.png'))};
+const setArrow=d=>{const a=$('oarr');a.className='oarr'+(d?' '+d:'');a.hidden=!d;if(d){const f=d==='down'?'down':'up';if(clef==='both')$(f==='down'?'gimgB':'gimgT').src=G('img/'+(f==='down'?'b':'t')+'_'+f+'.png');else $('timg').src=G('img/'+(clef==='treble'?'t':'b')+'_'+f+'.png')}};
 const clearNote=()=>{lastP=null;blankStaff();setArrow('')};
-const stopMic=()=>{clearNote();if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;clearInterval(tIv);setVol(null);$('tgo').textContent='開始收音';$('tgo').setAttribute('aria-pressed','false');tdim(true)};
+const stopMic=()=>{clearNote();$('twhy').textContent='';$('twhy').className='twhy';wHold=0;wRun=0;if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;clearInterval(tIv);setVol(null);$('tgo').textContent='開始收音';$('tgo').setAttribute('aria-pressed','false');tdim(true)};
 clearNote();
 $('tgo').addEventListener('click',async()=>{if(mic){stopMic();return}if(mOn)mStop();
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('no');
     mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const src=AC.createMediaStreamSource(mic);an=AC.createAnalyser();an.fftSize=2048;src.connect(an);tbuf=new Float32Array(2048);hist=[];
+    const src=AC.createMediaStreamSource(mic);an=AC.createAnalyser();an.fftSize=2048;src.connect(an);tbuf=new Float32Array(2048);hist=[];tdat.length=0;an.smoothingTimeConstant=0.3;fbuf=new Float32Array(an.frequencyBinCount);lastSpec=null;
     $('tgo').textContent='停止收音';$('tgo').setAttribute('aria-pressed','true');$('tmsg').textContent='';$('thz').textContent='對著麥克風唱或彈一個音';
-    tIv=setInterval(()=>{an.getFloatTimeDomainData(tbuf);setVol(tbuf);const f=detect(tbuf,AC.sampleRate);if(f>0){hist.push(f);if(hist.length>5)hist.shift();const s=[...hist].sort((x,y)=>x-y);showPitch(s[s.length>>1])}else{hist=[];tdim(true);clearNote()}},70)}
+    tLoop=()=>{an.getFloatTimeDomainData(tbuf);const db=setVol(tbuf);const f=detect(tbuf,AC.sampleRate);tdat.push({t:performance.now(),m:f>0?69+12*Math.log2(f/REF):null,db});an.getFloatFrequencyData(fbuf);lastSpec={d:fbuf.slice(),sr:AC.sampleRate,n:an.fftSize,f0:f};drawCh();if(f>0){hist.push(f);if(hist.length>5)hist.shift();const s=[...hist].sort((x,y)=>x-y);showPitch(s[s.length>>1]);wRun++;setWhy('聽到了・已持續 '+(wRun*TIV/1000).toFixed(2)+' 秒','ok')}else{hist=[];tdim(true);clearNote();
+      if(wRun){const sh=wRun*TIV<150,d=(wRun*TIV/1000).toFixed(2);setWhy(sh?'剛才的音太短：只聽到 '+d+' 秒':'上一個音持續 '+d+' 秒',sh?'bad':'',2500);wRun=0}
+      else if(whyD==='quiet'){if(db>THR-15)setWhy('太小聲：'+Math.round(db)+' dB（要 '+String(THR).replace('-','−')+' dB 以上才聽得到）','bad',2500);else setWhy('等待聲音…','')}
+      else if(whyD==='unclear')setWhy('有聲音（'+Math.round(db)+' dB）但聽不出音高：可能太短、不穩或有雜音','bad',2500);
+      else if(whyD==='range')setWhy('音太高或太低，超出偵測範圍','bad',2500)}};tIv=setInterval(tLoop,TIV)}
   catch(err){mic=null;$('tmsg').textContent='這裡沒辦法使用麥克風（網頁環境或瀏覽器不允許）。請用 HTTPS 網址打開這個網頁，並允許使用麥克風。'}});
 $('tin')&&$('tin').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;if(mic)stopMic();$('tmsg').textContent='分析中…';
   try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const au=await AC.decodeAudioData(await file.arrayBuffer());const dd=au.getChannelData(0),sr=au.sampleRate,W=2048,H=1024;
@@ -510,9 +594,10 @@ const paintN=()=>{for(const b of $('nseg').querySelectorAll('button'))b.setAttri
 const pickN=()=>{paintN();try{localStorage.setItem('tunerDemoNote',JSON.stringify({m:dm}))}catch(e){}demoShow()};
 $('nseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dm=Number(b.dataset.m);pickN()});
 paintN();
-const demoShow=()=>{if(mic)stopMic();const c=Number($('dslide').value);$('dval').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';const m=dm;showPitch(REF*Math.pow(2,(m-69+c/100)/12),'（示範）');$('tmsg').textContent='';demoOn=true;$('tcard').dataset.demo='1'};
+const demoSpec=f=>{const sr=48000,n=2048,bw=sr/n,d=new Float32Array(n/2),v=Number($('dvol').value);for(let i=0;i<d.length;i++){const fr=i*bw;let p=Math.pow(10,(-105+3*Math.sin(i*1.7)+2*Math.sin(i*0.37))/10);for(let h=1;h<=8;h++){const fh=f*h;if(fh>sr/2)break;const z=(fr-fh)/(bw*1.2);p+=Math.pow(10,(v-10-5*(h-1))/10)*Math.exp(-z*z)}d[i]=10*Math.log10(p)}lastSpec={d,sr,n,f0:f,demo:true};drawCh()};
+const demoShow=()=>{if(mic)stopMic();const c=Number($('dslide').value);$('dval').textContent=c>0?'+'+c:c<0?'−'+(-c):'0';const m=dm,fq=REF*Math.pow(2,(m-69+c/100)/12);showPitch(fq,'（示範）');demoSpec(fq);$('tmsg').textContent='';demoOn=true;$('tcard').dataset.demo='1'};
 $('dslide').addEventListener('input',demoShow);
-$('dvol').addEventListener('input',()=>{if(mic)stopMic();const d=Number($('dvol').value);$('dvval').textContent=d<0?'−'+(-d):'0';setDb(d);$('tcard').dataset.demo='1'});
+$('dvol').addEventListener('input',()=>{if(mic)stopMic();const d=Number($('dvol').value);$('dvval').textContent=d<0?'−'+(-d):'0';setDb(d);$('tcard').dataset.demo='1';if(lastSpec&&lastSpec.demo)demoSpec(lastSpec.f0)});
 let REF=442;try{const r=Math.round(Number(localStorage.getItem('tunerRef')));if(r>=400&&r<=480)REF=r}catch(e){}
 const setRef=n=>{const v=Math.min(480,Math.max(400,Math.round(Number(n)||442)));REF=v;$('tref').value=v;try{localStorage.setItem('tunerRef',String(v))}catch(e){}if(demoOn&&!mic)demoShow()};
 $('tref').value=REF;
@@ -520,11 +605,12 @@ $('tref').addEventListener('change',e=>setRef(e.target.value));
 $('tfplus').addEventListener('click',e=>{e.preventDefault();setRef(REF+1)});
 $('tfminus').addEventListener('click',e=>{e.preventDefault();setRef(REF-1)});
 let page='sight';try{if(localStorage.getItem('sightPage')==='tuner')page='tuner'}catch(e){}
-const paintP=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===page?'true':'false');document.body.classList.toggle('tuner',page==='tuner');placeT()};
+const paintP=()=>{for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.p===page?'true':'false');document.body.classList.toggle('tuner',page==='tuner');placeT();drawCh()};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;page=b.dataset.p;paintP();try{localStorage.setItem('sightPage',page)}catch(e){}if(page==='tuner'){if(mOn)mStop()}else if(mic&&view!=='mic')stopMic()});
 paintP();
+$('pmid').src=G('img/c_mid.png');$('cmid').src=G('img/c_mid.png');
 window.syncClef();drawNow();setInterval(tick,200);
-}
+})
 </script>
 </body>
 </html>
