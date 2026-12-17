@@ -1,5 +1,5 @@
-const CACHE='sight-v5';
-const FILES=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/parts/clef_bass.png", "img/parts/clef_treble.png", "img/parts/flat.png", "img/parts/ledger.png", "img/parts/note.png", "img/parts/sharp.png", "img/parts/staff.png"];
+const CACHE='sight-v6';
+const FILES=["./", "index.html", "embed.html", "js/staff.js", "js/sight.js", "js/tuner.js", "js/main.js", "js/embed.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "img/parts/clef_bass.png", "img/parts/clef_treble.png", "img/parts/flat.png", "img/parts/ledger.png", "img/parts/note.png", "img/parts/sharp.png", "img/parts/staff.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

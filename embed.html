@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>視譜跑馬燈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700;900&display=swap">
+<style>
+/* 給其他網頁用 iframe 嵌入的版本：2×2 跑馬燈，沒有設定、沒有收音 */
+:root{color-scheme:light;--bg:#f6d28f;--paper:#fffaf0;--ink:#3b2a14;--line:#efe0c2;--gold:#e0a526}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+body{display:flex;align-items:center;justify-content:center;font-family:"Noto Sans TC",system-ui,sans-serif}
+.grid{--gap:min(3vw,3vh);width:min(100vw,100vh);height:min(100vw,100vh);padding:var(--gap);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--gap)}
+.c{position:relative;background:var(--paper);border-radius:min(3vw,3vh);box-shadow:0 1vmin 2.5vmin rgba(59,42,20,.16);overflow:hidden;container-type:size}
+.c img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+.c b{position:absolute;right:7cqw;bottom:4cqw;font:900 17cqw/1 "Noto Sans TC",sans-serif;color:var(--ink);opacity:0;transition:opacity .25s}
+.c.show b{opacity:1}
+.c.now{box-shadow:0 0 0 .8vmin var(--gold),0 1vmin 2.5vmin rgba(59,42,20,.16)}
+.c.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:translateY(1.5vmin) scale(.98);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.c.pop{animation:none}.c b{transition:none}}
+</style>
+</head>
+<body>
+<div class="grid" id="grid" aria-live="polite"></div>
+<script>window.APP_SCRIPTS=['js/embed.js']</script>
+<script src="js/staff.js"></script>
+</body>
+</html>
